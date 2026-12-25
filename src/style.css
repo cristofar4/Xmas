@@ -1,0 +1,64 @@
+:root{--ink:#17100e;--snow:#fcf9f4;--cream:#f4ebdc;--red:#d0121b;--deep:#6d0610;--green:#0c5c3f;--gold:#e6ae4a;--navy:#0b1130;--W:100vw;--H:100vh;--SH:100vh;--gut:clamp(20px,4.4vw,72px);
+--sans:"Parkinsans Variable",system-ui,sans-serif;--hand:"Gochi Hand",cursive;--tall:"Amatic SC",cursive;--fat:"Lilita One",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink);color:var(--snow);font-family:var(--sans);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html.lenis{scroll-behavior:auto}
+body{overflow-x:clip;overscroll-behavior-y:none}
+::selection{background:var(--red);color:#fff}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the stage */
+.scene{position:relative;pointer-events:none}
+.pin{position:fixed;left:0;top:0;width:100%;height:var(--H);overflow:hidden;visibility:hidden;pointer-events:auto;contain:strict;background:var(--bg,transparent)}
+.pin.on{visibility:visible}
+.safe{position:absolute;left:0;top:0;width:100%;height:var(--SH);pointer-events:none}
+.safe button,.safe input,.safe textarea,.safe a{pointer-events:auto}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.photo{position:absolute;left:0;top:0;will-change:transform}
+.photo img{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none}
+.cam{position:absolute;inset:0;will-change:transform}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em .2em;margin:-.12em -.06em -.2em}
+.w>span{display:inline-block;will-change:transform}
+.big{font-weight:700;font-size:clamp(34px,5.6vw,92px);line-height:1.02;letter-spacing:-.045em;text-wrap:balance}
+.hand{font-family:var(--hand);font-size:clamp(20px,1.75vw,28px);line-height:1.12}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:90;background:var(--ink);display:grid;place-items:center;transition:opacity .7s .15s,visibility 0s .9s}
+#loader canvas{position:absolute;inset:0;width:100%;height:100%}
+#loader p{position:absolute;bottom:12vh;font-family:var(--hand);font-size:24px}
+#loader b{display:inline-block;min-width:2.4em;font-weight:400;color:var(--gold)}
+#loader.gone{opacity:0;visibility:hidden}
+
+/* 1 hero */
+#hero{--bg:#1c120e}
+#hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,10,6,.42),rgba(20,10,6,.08) 38%,rgba(20,10,6,.62)),linear-gradient(90deg,rgba(20,10,6,.3),transparent 55%)}
+#hero h1{position:absolute;left:0;top:0;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1;white-space:nowrap}
+#hero h1 span{position:absolute;left:0;top:0}
+#hero h1 i{font-style:normal}
+#hero h1 b{display:inline-block;width:0;height:0;vertical-align:baseline}
+#hero .front img{left:50%;width:50%}
+#hero .sub{position:absolute;font-size:clamp(19px,1.9vw,30px);line-height:1.16;font-weight:500;letter-spacing:-.025em}
+#hero .scroll{position:absolute;right:var(--gut);bottom:clamp(20px,4.6vh,48px);text-align:right}
+#hero .say{position:absolute;font-size:clamp(26px,3.3vw,54px);line-height:1.06;font-weight:600;letter-spacing:-.04em;max-width:12.2em;opacity:0;text-wrap:balance}
+.tall #hero .scroll{right:auto;left:var(--gut);text-align:left}
+
+/* 2 drop */
+#drop{--bg:#e9eef0;color:#fff}
+#drop .big{position:absolute;left:var(--gut);bottom:clamp(24px,7vh,72px);max-width:7.4em;font-size:clamp(34px,4.6vw,78px)}
+#drop .big.b{left:auto;right:var(--gut);text-align:right;max-width:6.6em}
+#drop .fact{position:absolute;left:var(--gut);bottom:clamp(24px,7vh,72px);max-width:17em;font-size:clamp(19px,1.95vw,31px);line-height:1.24;font-weight:500;letter-spacing:-.022em}
+#drop .fact em{font-style:normal;font-family:var(--hand);font-size:1.4em;letter-spacing:0;display:inline-block;margin-top:.4em}
+.tall #drop{color:#13211e}
+.tall #drop .big{left:0;right:0;bottom:auto;top:53.5%;margin:auto;text-align:center;max-width:9.6em}
+.tall #drop .fact{left:0;right:0;bottom:auto;top:53.5%;margin:auto;padding:1.4em 0 2em;text-align:center;font-size:20px;background:radial-gradient(closest-side,rgba(240,243,246,.92),rgba(240,243,246,.7) 55%,transparent)}
+
+/* 3 bite */
+#bite{--bg:#9c0b16}
+#bite .ow{position:absolute;left:calc(var(--gut)*.6);top:22%;font-weight:800;font-size:min(27vw,54vh);line-height:.8;letter-spacing:-.06em;transform-origin:30% 60%}
+#bite .big{position:absolute;left:var(--gut);bottom:clamp(28px,8vh,84px);max-width:6.2em;text-shadow:0 0 40px rgba(6,24,32,.45)}
+.tall #bite .ow{top:11%;font-size:41vw}
+.tall #bite .big{bottom:9%;max-width:7em;font-size:clamp(38px,11vw,64px)}

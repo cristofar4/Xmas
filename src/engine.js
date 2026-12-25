@@ -1,0 +1,88 @@
+/* The stage. Every scene is pinned; scrolling moves the story, not the page. */
+import { clamp, view, mouse, layers, calm, out } from './lib.js'
+
+export const scenes = []
+let sy = 0; let last = 0; let vel = 0; let raf = 0; let forced = null
+const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none'
+const probeS = probe.cloneNode(); probeS.style.height = '100vh'; probeS.style.height = '100svh'
+export const state = { t: 0, vel: 0, now: null, ticks: [], paused: false }
+
+export function add (def) {
+  const el = document.getElementById(def.id); const pin = el.querySelector('.pin')
+  scenes.push({ over: 1, span: 2, ...def, el, pin, ready: false, on: false, api: null })
+}
+export function measure () {
+  const w = document.documentElement.clientWidth; const h = probe.offsetHeight || innerHeight; const sh = Math.min(h, probeS.offsetHeight || h)
+  const dpr = Math.min(2, devicePixelRatio || 1); const same = w === view.w && h === view.h && dpr === view.dpr
+  if (same && view.ready) return
+  view.w = w; view.h = h; view.sh = sh; view.tall = h > w * 1.05; view.dpr = dpr; view.ready = true
+  document.documentElement.classList.toggle('tall', view.tall)
+  let y = 0
+  for (const s of scenes) {
+    s.len = view.tall && s.spanTall ? s.spanTall : s.span; s.top = y; y += s.len
+    s.el.style.height = s.len * h + 'px'
+  }
+  document.documentElement.style.setProperty('--W', w + 'px'); document.documentElement.style.setProperty('--H', h + 'px'); document.documentElement.style.setProperty('--SH', sh + 'px')
+  const end = document.getElementById('end'); if (end) end.style.height = h + 'px'
+  layers.forEach(l => l.fit()); scenes.forEach(s => s.api && s.api.size && s.api.size())
+}
+const prepare = s => {
+  if (s.ready) return; s.ready = true
+  s.pin.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src') })
+  s.api = s.build(s.pin, s) || {}
+  layers.forEach(l => l.fit()); s.api.size && s.api.size()
+}
+export const prepareScene = id => { const s = scenes.find(x => x.id === id); prepare(s); return s }
+
+function frame (now) {
+  raf = requestAnimationFrame(frame)
+  step(Math.min(0.05, (now - last) / 1000 || 0.016)); last = now
+}
+export function step (dt) {
+  state.t += dt
+  const target = forced ?? scrollY; const before = sy
+  sy = calm || forced !== null ? target : sy + (target - sy) * (1 - Math.exp(-dt * 11))
+  if (Math.abs(target - sy) < 0.3) sy = target
+  vel += ((sy - before) / view.h / Math.max(dt, 0.001) - vel) * 0.2; state.vel = vel
+  mouse.sx += (mouse.x - mouse.sx) * 0.08; mouse.sy += (mouse.y - mouse.sy) * 0.08
+  const y = sy / view.h; let now = null
+  for (let i = 0; i < scenes.length; i++) {
+    const s = scenes[i]; const n = scenes[i + 1]; const u = y - s.top; const end = n ? s.len + n.over : 1e9
+    if (u > -1.4 && u < end + 0.6) prepare(s)
+    const on = (u > 0 || i === 0) && u < end
+    if (on !== s.on) {
+      s.on = on; s.pin.classList.toggle('on', on); s.pin.inert = !on
+      if (s.api) { on ? s.api.enter && s.api.enter() : s.api.leave && s.api.leave() }
+    }
+    if (!on || !s.api) continue
+    const r = i === 0 ? 1 : clamp(u / s.over)
+    s.reveal && i && s.reveal(s, r)
+    s.api.update(u, state.t, dt, r)
+    if (u >= s.over * 0.55 || i === 0) now = s
+  }
+  if (now !== state.now) { state.now = now; document.dispatchEvent(new CustomEvent('scene', { detail: now })) }
+  for (const f of state.ticks) f(state.t, dt)
+}
+/* jump: glide when near, cut when far */
+export function goto (id, smooth = true) {
+  const s = scenes.find(x => x.id === id); if (!s) return
+  const y = (s.top + (s.stop ?? s.over)) * view.h
+  if (engine.lenis) engine.lenis.scrollTo(y, { duration: smooth ? clamp(Math.abs(y - scrollY) / view.h * 0.35, 0.8, 3.2) : 0, immediate: !smooth, easing: out, force: true })
+  else scrollTo({ top: y, behavior: smooth && !calm && Math.abs(y - scrollY) < view.h * 6 ? 'smooth' : 'auto' })
+}
+export const engine = { lenis: null }
+export function start () {
+  document.body.append(probe, probeS); measure()
+  addEventListener('resize', measure); addEventListener('orientationchange', () => setTimeout(measure, 200))
+  addEventListener('pointermove', e => { mouse.x = e.clientX / view.w; mouse.y = e.clientY / view.h; mouse.seen = e.pointerType === 'mouse' }, { passive: true })
+  sy = scrollY; raf = requestAnimationFrame(frame)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame) } })
+}
+/* used by the test scripts: show an exact moment */
+export function seek (id, u, t) { const s = scenes.find(x => x.id === id); forced = (s.top + u) * view.h; if (t !== undefined) state.t = t; scenes.forEach(x => { if (Math.abs(x.top - s.top) < 6) prepare(x) }); step(0) }
+
+/* reveals */
+export const wipe = {
+  circle: (cx, cy) => (s, r) => { const p = typeof cx === 'function' ? cx() : [cx, cy]; const R = Math.hypot(Math.max(p[0], 1 - p[0]) * view.w, Math.max(p[1], 1 - p[1]) * view.h); s.pin.style.clipPath = r >= 1 ? 'none' : `circle(${(r * r * R * 1.02).toFixed(1)}px at ${(p[0] * 100).toFixed(2)}% ${(p[1] * 100).toFixed(2)}%)` },
+  fade: () => (s, r) => { s.pin.style.opacity = r >= 1 ? '' : r }
+}
