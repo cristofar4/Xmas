@@ -2,7 +2,7 @@
 import { $, view, layer, cover, place, seg, io, out, back, lerp, clamp, mouse, words, rise, img, calm, TAU } from '../lib.js'
 import { goto } from '../engine.js'
 import * as Norm from '../norm.js'
-import { scatter, wall, doodle, LINK } from '../doodles.js'
+import { scatter, wall, doodle, LINK, cook } from '../doodles.js'
 import { makeMug } from '../mug.js'
 import { sfx } from '../audio.js'
 import { hole } from './take.js'
@@ -48,9 +48,11 @@ function build (pin, scene) {
     P0 = plan(W, H, { ...him, solid: [R(h2), R(line), R(tip), { ...R(mugEl), x: R(mugEl).x + mw * 0.12, w: mw * 0.8 }, ...(tall ? [{ x: 0, y: H * 0.74, w: W, h: H }] : [])], top: tall ? 66 : 58, fill: tall ? 0.56 : 0.5, pad: tall ? 4 : 8 })
     hits.textContent = ''; const seen = {}
     P0.list.forEach(p => { const k = LINK[p.name]; if (!k || seen[p.name]) return; seen[p.name] = 1; const b = document.createElement('button'); b.setAttribute('aria-label', 'Back to ' + k[1]); const r = Math.max(24, p.r); b.style.cssText = `left:${p.x - r}px;top:${p.y - r}px;width:${r * 2}px;height:${r * 2}px`; const on = h => () => { p.hot = h }; b.onpointerenter = b.onfocus = on(true); b.onpointerleave = b.onblur = on(false); b.onclick = () => { sfx('paper'); goto(k[0]) }; p.say = k[1]; hits.append(b) })
-    if (mug) mug.size(Math.round(mw * view.dpr), Math.round(mw * 452 / 800 * view.dpr))
+    cook(P0.list, L.k, { w: tall ? 3.1 : 2.9 }); mugSize()
   }
-  const wake = () => { if (mug || !document.fonts.check('40px "Lilita One"')) return; mug = makeMug(cv); if (!mug) { mugEl.hidden = true; return } mug.art(print()); size() }
+  const mugSize = () => { if (mug) { const mw = parseFloat(mugEl.style.width); mug.size(Math.round(mw * view.dpr), Math.round(mw * 452 / 800 * view.dpr)) } }
+  const wake = () => { if (mug || !document.fonts.check('40px "Lilita One"')) return; mug = makeMug(cv); if (!mug) { mugEl.hidden = true; return } mug.art(print()); mugSize() }
+  setTimeout(() => (window.requestIdleCallback || setTimeout)(wake), 500)
   mugEl.addEventListener('pointerdown', e => { held = [e.clientX, turn]; v = 0; mugEl.setPointerCapture(e.pointerId); touched = 1e9 })
   mugEl.addEventListener('pointermove', e => { if (!held) return; const n = held[1] + (e.clientX - held[0]) / mugEl.offsetWidth * 4.4; v = (n - turn) * 26; turn = n })
   const drop = () => { if (held) { held = null; touched = performance.now() / 1000 } }; mugEl.addEventListener('pointerup', drop); mugEl.addEventListener('pointercancel', drop)

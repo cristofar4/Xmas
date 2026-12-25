@@ -30,7 +30,7 @@ a{color:inherit}
 #loader canvas{position:absolute;inset:0;width:100%;height:100%}
 #loader p{position:absolute;bottom:12vh;font-family:var(--hand);font-size:24px}
 #loader b{display:inline-block;min-width:2.4em;font-weight:400;color:var(--gold)}
-#loader.gone{opacity:0;visibility:hidden}
+#loader.gone{opacity:0;visibility:hidden;pointer-events:none}
 
 /* 1 hero */
 #hero{--bg:#1c120e}
@@ -89,8 +89,8 @@ a{color:inherit}
 
 /* 6 rooftops */
 #roof{--bg:#0a0f2c}
-#roof .wins{position:absolute;inset:0;z-index:2}
-#roof .win{position:absolute;border-radius:10px}
+#roof .wins{position:absolute;inset:0;z-index:2;pointer-events:none}
+#roof .win{position:absolute;border-radius:10px;pointer-events:auto}
 #roof .win:disabled{cursor:default}
 #roof .win:focus-visible{outline-offset:0}
 #roof .big{position:absolute;right:var(--gut);top:clamp(86px,13vh,130px);text-align:right;max-width:8.4em;font-size:clamp(30px,3.7vw,64px)}
@@ -219,7 +219,7 @@ html.held{overflow:hidden}
 #cheese .btn{background:rgba(255,255,255,.14);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #cheese .keep{background:#ffc83a;color:#2a1210}
 #cheese .tray{display:contents}
-#cheese .tray[hidden],#cheese .has .again{display:none}
+#cheese .tray[hidden]{display:none}
 #cheese .pola{position:absolute;right:calc(var(--gut) + 1vw);top:50%;width:min(26vw,47vh);aspect-ratio:5/6;margin-top:calc(min(26vw,47vh)*-.6);opacity:0;visibility:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6);background:#fbf8f1;border-radius:3px}
 #cheese .pola canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:3px}
 #cheese .dev{position:absolute;left:5%;right:5%;top:4.17%;height:75%;background:linear-gradient(160deg,#4a4a44,#20201e);opacity:0}

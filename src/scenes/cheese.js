@@ -20,7 +20,6 @@ function build (pin, scene) {
     pola.style.setProperty('--r', (n % 2 ? -5 : 4.5) + 'deg'); pola.classList.remove('out'); void pola.offsetWidth; pola.classList.add('out'); pin.classList.add('has'); n++; shown++; tray.hidden = false; setTimeout(() => { busy = false }, 500)
   }
   $('.shut', pin).addEventListener('click', () => take(SHOTS[n % SHOTS.length]))
-  $('.again', pin).addEventListener('click', () => take(SHOTS[n % SHOTS.length]))
   $('.keep', pin).addEventListener('click', () => save(can, `norm-${n}.jpg`))
   $('.me', pin).addEventListener('click', () => file.click())
   file.addEventListener('change', async () => { const f = file.files[0]; file.value = ''; if (!f) return; try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }); take(you, b) } catch { sub.textContent = 'That one won’t open. Try a JPG or a PNG.' } })

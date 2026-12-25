@@ -15,9 +15,11 @@ export function add (def) {
   const el = document.getElementById(def.id); const pin = el.querySelector('.pin')
   scenes.push({ over: 1, span: 2, ...def, el, pin, ready: false, on: false, api: null })
 }
+/* how sharp the drawings are. It only ever goes down, and only on a device that cannot keep up */
+let sharp = 2; let load = 16; let tired = 0
 export function measure () {
   const w = document.documentElement.clientWidth; const h = probe.offsetHeight || innerHeight; const sh = Math.min(h, probeS.offsetHeight || h)
-  const dpr = Math.min(2, devicePixelRatio || 1); const same = w === view.w && h === view.h && dpr === view.dpr
+  const dpr = Math.min(sharp, devicePixelRatio || 1); const same = w === view.w && h === view.h && dpr === view.dpr
   if (same && view.ready) return
   view.w = w; view.h = h; view.sh = sh; view.tall = h > w * 1.05; view.dpr = dpr; view.ready = true
   document.documentElement.classList.toggle('tall', view.tall)
@@ -33,14 +35,26 @@ export function measure () {
 }
 const prepare = s => {
   if (s.ready) return; s.ready = true
-  s.pin.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src') })
+  s.pin.querySelectorAll('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); i.decode().catch(() => 0) })
   s.api = s.build(s.pin, s) || {}
   layers.forEach(l => l.fit()); s.api.size && s.api.size()
 }
 export const prepareScene = id => { const s = scenes.find(x => x.id === id); prepare(s); return s }
 
+/* build the coming chapters in quiet moments, so nothing has to be built in the middle of a scroll */
+export function warm () {
+  if (navigator.connection && navigator.connection.saveData) return
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 120)); let i = 0
+  const next = () => { while (i < scenes.length && scenes[i].ready) i++; if (i >= scenes.length) return; if (Math.abs(state.vel) < 0.04) prepare(scenes[i]); setTimeout(() => idle(next, { timeout: 4000 }), 240) }
+  setTimeout(next, 1100)
+}
+function care (ms) {
+  if (forced !== null || ms > 400) return; load += (Math.min(ms, 120) - load) * 0.04; tired = load > 30 ? tired + ms : 0
+  if (tired > 1600 && sharp > 1) { sharp = Math.max(1, Math.min(sharp, devicePixelRatio || 1) * 0.76); tired = -2500; load = 16; measure() }
+}
+export const quality = () => sharp
 function frame (now) {
-  raf = requestAnimationFrame(frame)
+  raf = requestAnimationFrame(frame); care(now - last)
   step(Math.min(0.05, (now - last) / 1000 || 0.016)); last = now
 }
 export function step (dt) {

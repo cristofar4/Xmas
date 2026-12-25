@@ -4,7 +4,7 @@ import '@fontsource/amatic-sc/700.css'
 import '@fontsource/lilita-one/index.css'
 import '@fontsource/molle/400-italic.css'
 import './style.css'
-import { add, start, seek, state, scenes, prepareScene, goto } from './engine.js'
+import { add, start, seek, state, scenes, prepareScene, goto, warm, quality } from './engine.js'
 import { lights, untangle, sheet } from './lights.js'
 import { playing } from './audio.js'
 import { $, img } from './lib.js'
@@ -36,8 +36,8 @@ async function boot () {
   const jobs = [...fonts.map(f => document.fonts.load(f).catch(() => 0)), Itsy.load(), ...[...document.querySelectorAll('#hero img')].map(i => i.decode().catch(() => 0)), ...['fogfir.webp', 'red.webp'].map(n => img(n).load())]; let n = 0
   jobs.forEach(j => j.then(() => box.set(++n / jobs.length))); await Promise.all(jobs); await box.done
   start(); prepareScene('hero'); lights(); const sent = read(location.hash); if (sent) openGift(sent)
-  $('#loader').classList.add('gone'); document.documentElement.classList.add('ready')
+  $('#loader').classList.add('gone'); document.documentElement.classList.add('ready'); warm()
 }
 boot()
 addEventListener('hashchange', () => { const sent = read(location.hash); if (sent) openGift(sent) })
-if (location.hash === '#test' || import.meta.env.DEV) window.bitten = { seek, state, scenes, goto, playing }
+if (location.hash === '#test' || import.meta.env.DEV) window.bitten = { seek, state, scenes, goto, playing, quality }

@@ -12,7 +12,7 @@ export function makeBox (parent) {
   const spin = el.querySelector('.spin'); const lid = el.querySelector('.lid'); const tag = el.querySelector('.tag b'); const tagEl = el.querySelector('.tag'); const bow = el.querySelector('.bow')
   const B = { el, rx: -16, ry: -24, vy: 0, drag: 0, sway: 1, shake: 0, open: 0, px: 0, py: 0, moved: 0 }
   B.set = ({ paper, ribbon, name }) => {
-    if (paper !== undefined) el.style.setProperty('--paper', `url(./img/paper-${PAPERS[paper % PAPERS.length][0]}.webp)`)
+    if (paper !== undefined) el.style.setProperty('--paper', `url("${new URL(`./img/paper-${PAPERS[paper % PAPERS.length][0]}.webp`, document.baseURI)}")`)
     if (ribbon !== undefined) el.style.setProperty('--rib', RIBBONS[ribbon % RIBBONS.length][0])
     if (name !== undefined) { tag.textContent = name || 'you'; tagEl.classList.toggle('long', (name || '').length > 8) }
   }

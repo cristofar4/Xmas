@@ -86,14 +86,20 @@ export function scatter (W, H, { head, solid, big = BIG, small = SMALL, pad = 10
   const d = out.map(p => Math.hypot(p.x - head[0], p.y - head[1])); const mx = Math.max(...d); out.forEach((p, i) => { p.at = d[i] / mx })
   return out
 }
-/* draw a whole wall; finished drawings are kept as three small pictures each, so it stays quick */
+/* finished drawings are kept as three small pictures each, so a whole wall stays quick */
+const print = (p, f, z, o) => { if (p.z !== z) { p.pics = [null, null, null]; p.z = z } const R = Math.ceil(p.r * 1.5 * z); const b = document.createElement('canvas'); b.width = b.height = R * 2; const x = b.getContext('2d'); x.setTransform(z, 0, 0, z, R, R); doodle(x, p.name, 0, 0, p.r * 0.94, { w: o.w || 2.7, ...o.style, rot: p.rot, frame: f }); p.pics[f] = b }
+/* make them ahead of time, a few at a time */
+export function cook (list, z, o = {}) {
+  let n = 0; const go = () => { const end = Math.min(list.length * 3, n + 4); for (; n < end; n++) { const p = list[Math.floor(n / 3)]; if (p.z !== z || !p.pics[n % 3]) print(p, n % 3, z, o) } if (n < list.length * 3) setTimeout(go, 24) }; setTimeout(go, 60)
+}
+/* draw a whole wall */
 export function wall (g, list, t, progress = 1, o = {}) {
-  const m = g.getTransform(); const z = Math.hypot(m.a, m.b)
+  const m = g.getTransform(); const z = Math.hypot(m.a, m.b); let budget = 3
   list.forEach((p, i) => {
     const k = clamp(seg(progress, p.at * 0.72, p.at * 0.72 + 0.28)); if (k <= 0) return; const f = o.still ? 0 : Math.floor(t * 5 + i * 0.7) % 3; const S = p.r * 0.94; const q = { rot: p.rot, frame: f, w: o.w || 2.7, ...o.style }
     if (k < 1 || o.still) return doodle(g, p.name, p.x, p.y, S, { ...q, k })
-    const c = p.pics || (p.pics = []); if (p.z !== z) { p.pics = [null, null, null]; p.z = z } const R = Math.ceil(p.r * 1.5 * z)
-    if (!p.pics[f]) { const b = document.createElement('canvas'); b.width = b.height = R * 2; const x = b.getContext('2d'); x.setTransform(z, 0, 0, z, R, R); doodle(x, p.name, 0, 0, S, q); p.pics[f] = b }
-    const hop = p.hot ? 1.12 : 1; g.save(); g.translate(p.x, p.y); g.scale(hop, hop); g.drawImage(p.pics[f], -R / z, -R / z, R * 2 / z, R * 2 / z); g.restore(); void c
+    const R = Math.ceil(p.r * 1.5 * z); if (p.z !== z || !p.pics[f]) { if (budget-- > 0) print(p, f, z, o); else if (p.z !== z || !p.pics.some(Boolean)) return doodle(g, p.name, p.x, p.y, S, q) }
+    const pic = p.pics[f] || p.pics.find(Boolean)
+    const hop = p.hot ? 1.12 : 1; g.save(); g.translate(p.x, p.y); g.scale(hop, hop); g.drawImage(pic, -R / z, -R / z, R * 2 / z, R * 2 / z); g.restore()
   })
 }
