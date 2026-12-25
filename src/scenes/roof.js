@@ -56,20 +56,20 @@ function build (pin, scene) {
     // the ledge and Norm on its corner
     const apex = tall ? [W * 0.66, Math.min(H * 0.79, view.sh * 0.8)] : [W * 0.775, H * 0.835]; const lw = tall ? W * 1.7 : W * 0.78; const lh = lw * 855 / 1400; const ly = (1 - out(seg(u, 0.35, 1))) * H * 0.3
     if (pics.ledge.ok) g.drawImage(pics.ledge, apex[0] - lw * 0.4205 - mx * 34, apex[1] - lh * 0.0085 + ly, lw, lh)
-    const h = tall ? Math.min(H * 0.33, W * 0.74) : H * 0.57; const act = shots.find(s => t >= s.t - 0.16 && t < s.t + 0.5); const th = act ? (t < act.t ? seg(t, act.t - 0.16, act.t) : 1 - io(seg(t, act.t + 0.16, act.t + 0.5))) : 0
+    const h = tall ? Math.min(H * 0.33, W * 0.74) : H * 0.57; const th = shots.reduce((m, s) => Math.max(m, t < s.t ? seg(t, s.t - 0.16, s.t) : 1 - io(seg(t, s.t + 0.16, s.t + 0.5))), 0)
     const tug = seg(u, scene.len, scene.len + 0.95); const nx = apex[0] - mx * 34 + h * 0.04; const ny = apex[1] + ly + h * 0.02
     let pose = Norm.mix(P.crouch, P.throw, th); if (won) pose = Norm.mix(pose, P.kneel, won); let face = -1; let hh = h
     if (tug > 0) { const w1 = Math.sin(t * 7) * 0.5 + 0.5; pose = Norm.mix(P.crouch, Norm.mix(P.pull1, P.pull2, w1), Math.min(1, tug * 5)); face = 1 }
-    const o = { x: nx, y: ny, h: hh, face, time: t, suit: 1, red: '#c20f1c', line: '#fff', skin: 'rgba(28,10,40,.85)', weight: 0.85 }
+    const o = { x: nx, y: ny, h: hh, face, time: t, suit: 1, red: '#c20f1c', line: '#fff', skin: '#fdeee0', feat: '#3a141a', weight: 0.85 }
     if (tug > 0 && tug < 1) { const a = Norm.at(pose, 'hF', o); const c = Norm.at(pose, 'hN', o); const ex = W * (1 - io(tug)); strip(g, jute, ropeLine(a[0], a[1], Math.max(a[0] + 30, ex + 24), lerp(a[1], H * 0.53, 0.8), 6, t, 3), Math.max(9, h * 0.034), t * -60); strip(g, jute, [[a[0], a[1]], [c[0], c[1]], [c[0] - h * 0.13, c[1] + h * 0.12], [c[0] - h * 0.16, c[1] + h * 0.3]], Math.max(9, h * 0.034), 40) }
     Norm.draw(g, pose, o)
-    const hand = Norm.at(P.throw, 'hF', o)
-    if (!act && tug <= 0 && gifts[0].ok) { const a = Norm.at(pose, 'hF', o); const n = gifts[(hits * 2) % 5]; const gw = h * 0.17; const gh = gw * n.height / n.width; g.drawImage(n, a[0] - gw * 0.62, a[1] - gh * 0.72, gw, gh) }
+    const hand = Norm.at(P.throw, 'hF', o); const grip = Norm.at(pose, 'hF', o) // he lets go of the present there, but keeps hold of the thread
+    if (!th && tug <= 0 && gifts[0].ok) { const a = Norm.at(pose, 'hF', o); const n = gifts[(hits * 2) % 5]; const gw = h * 0.17; const gh = gw * n.height / n.width; g.drawImage(n, a[0] - gw * 0.62, a[1] - gh * 0.72, gw, gh) }
     // presents in the air, each on its own thread
     for (const s of shots) {
       const q = clamp((t - s.t) / 0.72); if (t < s.t) continue; const w = WIN[s.i]; const tx = bx + (w.x0 + w.x1) / 2 * b.s; const ty = by + (w.y0 + w.y1) / 2 * b.s; const e = 1 - Math.pow(1 - q, 1.6)
       const x = lerp(hand[0], tx, e); const y = lerp(hand[1], ty, e) - Math.sin(e * Math.PI) * H * 0.16; const gw = lerp(h * 0.19, (w.x1 - w.x0) * b.s * 1.15, e)
-      Itsy.silk(g, hand[0], hand[1], x, y, t, -0.35 * Math.sin(e * Math.PI), `rgba(255,255,255,${0.9 - q * 0.5})`, 1.6)
+      Itsy.silk(g, grip[0], grip[1], x, y, t, -0.35 * Math.sin(e * Math.PI), `rgba(255,255,255,${0.9 - q * 0.5})`, 1.6)
       g.save(); g.translate(x, y); g.rotate(q * 9); if (s.g.ok) g.drawImage(s.g, -gw / 2, -gw / 2 * s.g.height / s.g.width, gw, gw * s.g.height / s.g.width); g.restore()
       if (q >= 1 && !s.hit) {
         s.hit = 1; lit[s.i] = t; hits++; say(); btn[s.i].disabled = true; btn[s.i].setAttribute('aria-label', `Window ${s.i + 1}: the light is on`); sfx('chime', hits - 1)

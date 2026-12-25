@@ -1,3 +1,9 @@
 node_modules
 dist
 .DS_Store
+film/cap
+film/out
+film/set
+film/snd
+film/spr
+__pycache__

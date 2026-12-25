@@ -19,7 +19,7 @@ export const PAPERS = [
   } },
   { id: 'pug', name: 'Hat for sale', from: 'Pug', says: 'Who is on my head.', thumb: 'shot-pug.webp', need: ['big-pug.webp'], draw (g, W, H, t) {
     const land = W > H; const b = photo(g, 'big-pug.webp', W, H, land ? 0.5 : 0.63, land ? 0.45 : 0.5); if (!b) return
-    Norm.draw(g, { ...P.sit, lean: -12, headA: 4 + Math.sin(t) * 2, aN: [-32, -10], aF: [40, 86], mouth: 'grin', lF: [78, 16, 4], lN: [88, 34 + Math.sin(t * 2) * 6, 0] }, { x: b.x + b.w * 0.535, y: b.y + b.h * 0.397, h: b.w * 0.36, face: 1, stand: false, time: t, suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#cf1420', skin: '#fbeee2', weight: 0.85 })
+    Norm.draw(g, { ...P.sit, lean: -12, headA: 4 + Math.sin(t) * 2, aN: [-32, -10], aF: [40, 86], mouth: 'grin', lF: [78, 16, 4], lN: [88, 34 + Math.sin(t * 2) * 6, 0] }, { x: b.x + b.w * 0.535, y: b.y + b.h * 0.397, h: b.w * 0.36, face: 1, stand: false, time: t, suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#cf1420', skin: '#fdeee0', feat: '#3a141a', weight: 0.85 })
   } },
   { id: 'moon', name: 'Nobody saw anything', from: 'Itsy', says: 'Look up.', thumb: 'moon.webp', need: ['moon.webp', 'skyline.webp', 'ledge.webp', 'bauble.webp', 'feathers.webp'], draw (g, W, H, t) {
     const land = W > H; const k = g.createLinearGradient(0, 0, W * 0.4, H); k.addColorStop(0, '#080d2a'); k.addColorStop(0.5, '#10123c'); k.addColorStop(1, '#2a0a2a'); g.fillStyle = k; g.fillRect(0, 0, W, H)
@@ -28,7 +28,7 @@ export const PAPERS = [
     const f = g.createLinearGradient(0, H * 0.62, 0, H * 0.95); f.addColorStop(0, 'rgba(14,6,30,0)'); f.addColorStop(1, 'rgba(10,5,22,1)'); g.fillStyle = f; g.fillRect(0, H * 0.62, W, H * 0.38)
     for (let i = 0; i < 70; i++) { g.globalAlpha = 0.5 + 0.4 * rand(i + 5); g.fillStyle = '#ffe9e6'; g.beginPath(); g.arc(((rand(i) + Math.sin(t * 0.4 + i) * 0.01) % 1) * W, ((rand(i + 50) + t * (0.02 + rand(i) * 0.03)) % 1) * H, (0.4 + rand(i + 9)) * Math.min(W, H) * 0.0026, 0, TAU); g.fill() } g.globalAlpha = 1
     const a = land ? [W * 0.73, H * 0.83] : [W * 0.56, H * 0.815]; const lw = land ? W * 0.92 : W * 2.1; const lh = lw * 855 / 1400; const le = img('ledge.webp'); if (le.ok) g.drawImage(le, a[0] - lw * 0.4205, a[1] - lh * 0.0085, lw, lh)
-    const h = land ? H * 0.62 : W * 0.86; Norm.draw(g, { ...P.crouch, headA: -26 + Math.sin(t * 0.8) * 3, lookY: -0.6 }, { x: a[0] + h * 0.03, y: a[1] + h * 0.02, h, face: -1, time: t, suit: 1, red: '#c20f1c', line: '#fff', skin: 'rgba(28,10,40,.85)', weight: 0.85 })
+    const h = land ? H * 0.62 : W * 0.86; Norm.draw(g, { ...P.crouch, headA: -26 + Math.sin(t * 0.8) * 3, lookY: -0.6 }, { x: a[0] + h * 0.03, y: a[1] + h * 0.02, h, face: -1, time: t, suit: 1, red: '#c20f1c', line: '#fff', skin: '#fdeee0', feat: '#3a141a', weight: 0.85 })
     const ix = land ? W * 0.44 : W * 0.17; const iy = land ? H * 0.34 : H * 0.42; Itsy.draw(g, { x: ix + Math.sin(t * 0.9) * h * 0.01, y: iy, r: h * 0.058, t, legs: 1, eyes: 1, look: [0.8, 0.5], thread: [ix, -20, 0], tilt: Math.sin(t * 0.9) * 0.05 })
   } },
   { id: 'dawn', name: 'Five more minutes', from: 'Alarm', says: 'Snoozed. Again.', thumb: 'dawn.webp', need: ['dawn.webp'], draw (g, W, H, t) {
@@ -39,7 +39,7 @@ export const PAPERS = [
   { id: 'red', name: 'Suits us', from: 'Dog', says: 'We match.', thumb: 'santadog.webp', need: ['red.webp', 'santadog.webp'], draw (g, W, H, t) {
     const land = W > H; photo(g, 'red.webp', W, H, 0.42, 0.7, 1.12); const h = land ? H * 0.66 : W * 1.12; const x = land ? W * 0.56 : W * 0.36; const y = land ? H * 0.93 : H * 0.86
     g.save(); g.translate(x + h * 0.14, y); g.scale(1, 0.12); const s = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.55); s.addColorStop(0, 'rgba(50,0,6,.62)'); s.addColorStop(1, 'rgba(50,0,6,0)'); g.fillStyle = s; g.fillRect(-h, -h, h * 2, h * 2); g.restore()
-    const i = Math.sin(t * 1.4) * 1.2; Norm.draw(g, { ...P.back, headA: i, aF: [-17 - i, -9], aN: [17 + i, 9] }, { x, y, h, time: t, suit: 1, red: '#c50f1a', skin: 'rgba(96,2,12,.55)', weight: 0.85 })
+    const i = Math.sin(t * 1.4) * 1.2; Norm.draw(g, { ...P.back, headA: i, aF: [-17 - i, -9], aN: [17 + i, 9] }, { x, y, h, time: t, suit: 1, red: '#c50f1a', skin: '#fdeee0', feat: '#3a141a', weight: 0.85 })
     const d = img('santadog.webp'); if (d.ok) { const dh = h * 0.5; g.save(); g.translate(x + h * 0.24 + dh * 0.3, y + dh * 0.035); g.rotate(Math.sin(t * 2.2) * 0.02); g.drawImage(d, -dh * 0.3, -dh, dh * 0.6, dh); g.restore() }
   } }
 ]

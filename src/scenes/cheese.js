@@ -45,12 +45,12 @@ function build (pin, scene) {
     if (has && !tall) {
       // now he leans over the top of the picture to see how he came out
       const q = { x: pola.offsetLeft + pola.offsetWidth * 0.62, y: pola.offsetTop }; const p = { ...P.front, headA: 8 + Math.sin(t * 0.9) * 4, lookY: 1, lookX: -0.4, mouth: 'smile', brow: 0.7, aF: [-60, -120], aN: [60, 120], hF: 'relax', hN: 'relax' }
-      Norm.draw(g, p, { x: q.x - mx, y: q.y + nh * 1.2 - back(vis, 1.3) * nh * 0.52, h: nh * 1.12, suit: 1, time: t, line: '#fff', furLine: '#cdb9a0', red: '#c4121d', skin: 'rgba(14,18,26,.92)', weight: 0.9 })
+      Norm.draw(g, p, { x: q.x - mx, y: q.y + nh * 1.2 - back(vis, 1.3) * nh * 0.52, h: nh * 1.12, suit: 1, time: t, line: '#fff', furLine: '#cdb9a0', red: '#c4121d', skin: '#fdeee0', feat: '#3a141a', weight: 0.9 })
     }
     if (vis > 0 && !has) {
       const pop = away < 0 ? back(seg(u, 1.0, 1.3), 1.4) : back(vis, 1.6); const k = t * 1.7; const look = busy || hit < 1.2 ? { mouth: 'grin', brow: 0.8 } : {}
       const p = { ...P.sit, headA: Math.sin(t * 0.8) * 5 - 2, lookX: Math.sin(t * 0.5) * 0.5, lF: [84, 8 + Math.sin(k) * 14, 4], lN: [80, -2 + Math.sin(k + 1.5) * 14, 0], aN: [-24, -4], aF: [34, 74], ...look }
-      g.save(); g.globalAlpha = clamp(pop); g.translate(seat[0], seat[1]); g.scale(1, clamp(pop, 0, 1.2)); Norm.draw(g, p, { x: 0, y: nh * 0.036, h: nh, face: -1, stand: false, suit: 1, time: t, line: '#fff', furLine: '#cdb9a0', red: '#c4121d', skin: 'rgba(14,18,26,.92)', weight: 0.9 }); g.restore()
+      g.save(); g.globalAlpha = clamp(pop); g.translate(seat[0], seat[1]); g.scale(1, clamp(pop, 0, 1.2)); Norm.draw(g, p, { x: 0, y: nh * 0.036, h: nh, face: -1, stand: false, suit: 1, time: t, line: '#fff', furLine: '#cdb9a0', red: '#c4121d', skin: '#fdeee0', feat: '#3a141a', weight: 0.9 }); g.restore()
     }
     const hang = [W * (tall ? 0.86 : 0.655), 0]; const drop = H * 0.3 * out(seg(u, 1.05, 1.6)); const sw = Math.sin(t * 1.1) * (tall ? 0.16 : 0.07); const ir = Math.min(W, H) * (tall ? 0.048 : 0.038); const ip = [hang[0] + Math.sin(sw) * drop, hang[1] + Math.cos(sw) * drop]
     if (drop > 2) { Itsy.silk(g, hang[0], hang[1], ip[0], ip[1] - ir, t, 0, 'rgba(255,255,255,.7)', 1.2); Itsy.draw(g, { x: ip[0], y: ip[1], r: ir, t, legs: 1, eyes: 1, look: [-0.7, 0.2], wing: 0, tilt: sw }) }

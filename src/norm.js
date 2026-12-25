@@ -344,7 +344,7 @@ function drawHat (c, v, sway, id) {
 
 function drawHead (N, P, face, suit, id) {
   const c = K.c; const v = P.view; c.save(); c.translate(N[0], N[1]); c.rotate(P.headA * RAD * face); c.scale(face, 1)
-  const lx = P.lookX * 0.9; const ly = P.lookY * 0.8; const E = P.eyes; const M = P.mouth; const ink = K.line; const br = P.brow; const hat = P.hat === 1 || (suit && P.hat !== 0) // 1 = he kept it, 0 = he lost it
+  const lx = P.lookX * 0.9; const ly = P.lookY * 0.8; const E = P.eyes; const M = P.mouth; const edge = K.line; const ink = S.feat || edge; const neck = S.feat ? '#eecdb6' : S.tone; const ear = S.feat ? S.skin : S.tone; const mop = S.hair || (S.feat ? '#8a4f2c' : S.tone); const br = P.brow; const hat = P.hat === 1 || (suit && P.hat !== 0) // 1 = he kept it, 0 = he lost it
   const eye = (x, y) => {
     if (E === 'shut') return K.stroke([[x - 1.3, y - 0.2], [x, y + 0.6], [x + 1.3, y - 0.2]], id + 61 + x, 0.85)
     if (E === 'down') { K.stroke([[x - 1.2, y + 0.1], [x, y + 0.5], [x + 1.2, y + 0.2]], id + 61 + x, 0.85); return K.stroke([[x, y + 0.6], [x + 0.1, y + 1.3]], id + 63 + x, 0.7) }
@@ -352,33 +352,33 @@ function drawHead (N, P, face, suit, id) {
     c.fillStyle = ink; c.beginPath(); c.ellipse(x, y, 0.82, 1.18, 0, 0, TAU); c.fill()
   }
   if (v === 'back') {
-    const nk = [[-3.6, 1.5], [-3.4, -3], [3.4, -3], [3.6, 1.5]]; K.fill(nk, id, S.tone); K.stroke([[-3.7, 1.4], [-3.4, -3.4]], id + 1, 1); K.stroke([[3.7, 1.4], [3.4, -3.4]], id + 2, 1)
-    for (const m of [-1, 1]) { const e = [[m * 6.2, -9.6], [m * 7.9, -9.8], [m * 8, -7.4], [m * 6.2, -6.2]]; K.fill(e, id + 3 + m, S.tone); K.stroke(e, id + 3 + m, 0.9) }
+    const nk = [[-3.6, 1.5], [-3.4, -3], [3.4, -3], [3.6, 1.5]]; K.fill(nk, id, neck); K.stroke([[-3.7, 1.4], [-3.4, -3.4]], id + 1, 1); K.stroke([[3.7, 1.4], [3.4, -3.4]], id + 2, 1)
+    for (const m of [-1, 1]) { const e = [[m * 6.2, -9.6], [m * 7.9, -9.8], [m * 8, -7.4], [m * 6.2, -6.2]]; K.fill(e, id + 3 + m, ear); K.stroke(e, id + 3 + m, 0.9) }
     const h = [[-5.9, -4.8], [-6.9, -9], [-6.6, -13.4], [-3.8, -16.8], [0.4, -17.6], [4.4, -16.4], [6.8, -13], [6.9, -8.8], [5.9, -4.6], [3.6, -3.4], [1.8, -4.4], [0, -3.2], [-2, -4.3], [-3.8, -3.3]]
-    K.fill(h, id + 6, S.hair || S.tone); K.stroke(h, id + 6, 1, true)
+    K.fill(h, id + 6, mop); K.stroke(h, id + 6, 1, true)
     if (!hat) { K.stroke([[0.8, -14.6], [2.6, -11], [2.4, -7]], id + 7, 0.65); K.stroke([[-1.4, -14.8], [-2.6, -11.4], [-2.2, -7.4]], id + 8, 0.65); K.stroke([[4.4, -12.4], [4.8, -9.4], [4.2, -6.6]], id + 9, 0.6); K.stroke([[-4.4, -12.6], [-4.8, -9.6], [-4.1, -6.8]], id + 10, 0.6) } else for (const [x, l] of [[-4.2, 0], [-2.2, 0.7], [0, 0.2], [2.1, 0.8], [4.1, 0.1]]) K.stroke([[x, -9.6], [x * 1.04, -7.4], [x * 0.96, -5 + l * 0.6]], id + 7 + x, 0.7)
   } else if (v === 'front') {
-    const nk = [[-3.4, 1.6], [-3.2, -3], [3.2, -3], [3.4, 1.6]]; K.fill(nk, id, S.tone); K.stroke([[-3.5, 1.2], [-3.2, -2.6]], id + 1, 1); K.stroke([[3.5, 1.2], [3.2, -2.6]], id + 2, 1)
-    for (const m of [-1, 1]) { const e = [[m * 6.1, -9.8], [m * 7.9, -10], [m * 7.9, -7.4], [m * 6, -6.4]]; K.fill(e, id + 3 + m, S.tone); K.stroke(e, id + 3 + m, 0.9) }
-    const f = [[-6.4, -12.6], [-6.5, -8.6], [-5.6, -4.8], [-3.2, -2], [0, -1.1], [3.2, -2], [5.6, -4.8], [6.5, -8.6], [6.4, -12.6], [0, -16.2]]; K.fill(f, id + 5, S.skin || S.tone); K.stroke(f.slice(0, 9), id + 5, 1)
+    const nk = [[-3.4, 1.6], [-3.2, -3], [3.2, -3], [3.4, 1.6]]; K.fill(nk, id, neck); K.stroke([[-3.5, 1.2], [-3.2, -2.6]], id + 1, 1); K.stroke([[3.5, 1.2], [3.2, -2.6]], id + 2, 1)
+    for (const m of [-1, 1]) { const e = [[m * 6.1, -9.8], [m * 7.9, -10], [m * 7.9, -7.4], [m * 6, -6.4]]; K.fill(e, id + 3 + m, ear); K.stroke(e, id + 3 + m, 0.9) }
+    const f = [[-6.4, -12.6], [-6.5, -8.6], [-5.6, -4.8], [-3.2, -2], [0, -1.1], [3.2, -2], [5.6, -4.8], [6.5, -8.6], [6.4, -12.6], [0, -16.2]]; K.fill(f, id + 5, S.skin || S.tone); K.stroke(f.slice(0, 9), id + 5, 1); K.line = ink // eyes, nose and mouth can be darker than his outline
     eye(-2.55 + lx, -8.7 + ly); eye(2.55 + lx, -8.7 + ly)
     const bo = br < 0 ? br : br * 0.45; const bi = br < 0 ? br * 1.4 : br * 1.05 // worried or pleased: the inner ends go up. cross: they come down
     K.stroke([[-4 + lx, -11.2 - bo], [-2.6 + lx, -11.7 - br * 0.9], [-1.2 + lx, -11.2 - bi]], id + 12, 0.95); K.stroke([[4 + lx, -11.2 - bo], [2.6 + lx, -11.7 - br * 0.9], [1.2 + lx, -11.2 - bi]], id + 13, 0.95)
     K.stroke([[0.1 + lx * 1.4, -8.4 + ly], [1.5 + lx * 1.5, -6.7 + ly], [0.2 + lx * 1.5, -6 + ly], [-0.5 + lx * 1.5, -6.3 + ly]], id + 14, 0.85)
     const my = -3.9 + ly * 0.8; const mx = lx * 1.1
-    if (M === 'yell' || M === 'oh') { const r = M === 'yell' ? [2.3, 1.9] : [1, 1.15]; const o = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; o.push([mx + Math.cos(a) * r[0], my + 0.1 + Math.sin(a) * r[1]]) } K.stroke(o, id + 15, 0.9, true) } else if (M === 'grin' || M === 'grit') { const o = [[mx - 2.5, my - 0.9], [mx + 2.5, my - 0.9], [mx + 1.9, my + 0.9], [mx, my + 1.3], [mx - 1.9, my + 0.9]]; K.stroke(o, id + 15, 0.85, true); if (M === 'grit') K.stroke([[mx, my - 0.8], [mx, my + 1.1]], id + 16, 0.6) } else K.stroke(M === 'smile' ? [[mx - 2.2, my - 0.5], [mx, my + 0.8], [mx + 2.2, my - 0.5]] : M === 'smirk' ? [[mx - 1.6, my + 0.3], [mx + 0.6, my + 0.4], [mx + 2.3, my - 0.7]] : M === 'wavy' ? [[mx - 2, my], [mx - 0.8, my - 0.5], [mx + 0.6, my + 0.4], [mx + 2, my - 0.1]] : [[mx - 1.6, my], [mx, my + 0.15], [mx + 1.6, my]], id + 15, 0.9)
+    if (M === 'yell' || M === 'oh') { const r = M === 'yell' ? [2.3, 1.9] : [1, 1.15]; const o = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; o.push([mx + Math.cos(a) * r[0], my + 0.1 + Math.sin(a) * r[1]]) } K.stroke(o, id + 15, 0.9, true) } else if (M === 'grin' || M === 'grit') { const o = M === 'grin' ? [[mx - 3, my - 1.5], [mx, my - 0.5], [mx + 3, my - 1.5], [mx + 2.1, my + 0.7], [mx, my + 1.7], [mx - 2.1, my + 0.7]] : [[mx - 2.5, my - 0.9], [mx + 2.5, my - 0.9], [mx + 1.9, my + 0.9], [mx, my + 1.3], [mx - 1.9, my + 0.9]]; K.stroke(o, id + 15, 0.85, true); if (M === 'grit') K.stroke([[mx, my - 0.8], [mx, my + 1.1]], id + 16, 0.6) } else K.stroke(M === 'smile' ? [[mx - 2.2, my - 0.5], [mx, my + 0.8], [mx + 2.2, my - 0.5]] : M === 'smirk' ? [[mx - 1.6, my + 0.3], [mx + 0.6, my + 0.4], [mx + 2.3, my - 0.7]] : M === 'wavy' ? [[mx - 2, my], [mx - 0.8, my - 0.5], [mx + 0.6, my + 0.4], [mx + 2, my - 0.1]] : [[mx - 1.6, my], [mx, my + 0.15], [mx + 1.6, my]], id + 15, 0.9)
     const h = [[-6.7, -9.4], [-7.3, -13], [-5.4, -16.2], [-2.6, -17.6], [-1.4, -19.2], [0.8, -17.8], [3.6, -18.2], [6, -15.8], [7.2, -12.8], [6.7, -9.4], [5.5, -12.2], [3.4, -13.4], [1.6, -12.7], [-0.6, -14], [-2.6, -12.8], [-4.6, -13.2], [-5.7, -11.8]]
-    K.fill(h, id + 17, S.hair || S.tone); K.stroke(h, id + 17, 1, true)
+    K.line = edge; K.fill(h, id + 17, mop); K.stroke(h, id + 17, 1, true)
     if (!hat) { K.stroke([[-3.6, -15.8], [-1.2, -16.2], [0.8, -14.8]], id + 18, 0.65); K.stroke([[1.6, -16.4], [3.8, -15.8], [5.2, -13.8]], id + 19, 0.65) }
   } else {
-    const nk = [[-3.7, 1.8], [-3.4, -4], [2.6, -4], [3, 1.6]]; K.fill(nk, id, S.tone); K.stroke([[-3.7, 1.2], [-3.3, -4.6]], id + 1, 1); K.stroke([[3, 1.2], [2.6, -2.6]], id + 2, 1)
+    const nk = [[-3.7, 1.8], [-3.4, -4], [2.6, -4], [3, 1.6]]; K.fill(nk, id, neck); K.stroke([[-3.7, 1.2], [-3.3, -4.6]], id + 1, 1); K.stroke([[3, 1.2], [2.6, -2.6]], id + 2, 1)
     const f = [[5.8, -13.6], [6.7, -11.6], [6.5, -9.9], [7.7, -8.5], [9.2, -7.2], [8.6, -6.2], [7, -6.1], [6.9, -5], [6.9, -3.6], [5.9, -2.1], [3.6, -1.8], [1.2, -2.8], [-1.6, -4.6], [-4.6, -5], [-6.4, -9], [-4, -15], [1.4, -16.4]]
-    K.fill(f, id + 5, S.skin || S.tone); K.stroke(f.slice(0, 13), id + 5, 1)
+    K.fill(f, id + 5, S.skin || S.tone); K.stroke(f.slice(0, 13), id + 5, 1); K.line = ink
     eye(4.5 + lx * 0.5, -9.2 + ly); K.stroke([[3 + lx * 0.4, -11.5 - br * 0.8], [4.6 + lx * 0.4, -12 - br * 0.8], [6 + lx * 0.3, -11.6 - br * 0.3 - (br < 0 ? br : 0)]], id + 12, 0.95)
     if (M === 'yell' || M === 'oh') { const r = M === 'yell' ? [1.7, 1.5] : [0.8, 1]; const o = []; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; o.push([4.9 + Math.cos(a) * r[0], -4.3 + Math.sin(a) * r[1]]) } K.stroke(o, id + 15, 0.9, true) } else if (M === 'grin' || M === 'grit') { K.stroke([[2.8, -5], [6.6, -5.2], [6.1, -3.6], [4.4, -3.2], [3, -3.8]], id + 15, 0.85, true) } else K.stroke(M === 'smile' || M === 'smirk' ? [[3, -5], [4.6, -4], [6.6, -4.9]] : [[4, -4.5], [5.2, -4.4], [6.7, -4.7]], id + 15, 0.9)
     const h = [[5.4, -12.6], [7.6, -14.6], [6.6, -16.6], [4.4, -17.2], [3, -18.8], [0.4, -17.8], [-2.6, -18.2], [-5.6, -16.4], [-7.6, -13], [-7.8, -9], [-6.6, -5.6], [-4.4, -4], [-2.6, -4.6], [-2.4, -6.4], [-2.6, -9.6], [-0.4, -11], [1, -9.4], [1.4, -11.4], [3, -13]]
-    K.fill(h, id + 17, S.hair || S.tone); K.stroke(h, id + 17, 1, true)
-    const er = [[1, -9.2], [-0.8, -10.4], [-2.4, -8.8], [-1.6, -6.6], [0.2, -6.4]]; K.fill(er, id + 20, S.skin || S.tone); K.stroke(er, id + 20, 0.9); K.stroke([[-0.2, -8.8], [-1.2, -8.2], [-0.6, -7.4]], id + 21, 0.6)
+    K.line = edge; K.fill(h, id + 17, mop); K.stroke(h, id + 17, 1, true)
+    const er = [[1, -9.2], [-0.8, -10.4], [-2.4, -8.8], [-1.6, -6.6], [0.2, -6.4]]; K.line = ink; K.fill(er, id + 20, S.skin || S.tone); K.stroke(er, id + 20, 0.9); K.stroke([[-0.2, -8.8], [-1.2, -8.2], [-0.6, -7.4]], id + 21, 0.6); K.line = edge
     if (!hat) { K.stroke([[3.6, -15.4], [0.8, -15.8], [-2.4, -14.2]], id + 18, 0.65); K.stroke([[-3.6, -15.2], [-5.6, -12], [-5.4, -8.4]], id + 19, 0.65); K.stroke([[-1.4, -13], [-3.8, -11.2], [-4.2, -7.6]], id + 22, 0.6) }
   }
   if (hat) drawHat(c, v === 'q' ? 'q' : 'front', P.hatSway, id + 30)
@@ -420,17 +420,18 @@ const buf = (o, w, h) => { o = o || document.createElement('canvas'); if (o.widt
 /* draw(ctx, pose, { x, y, h, face, suit 0..1, bite:[x,y], line, tone, time, stand })
    x,y is where his feet are (stand) or where his hip is. h is his height in the units of ctx. */
 export function draw (ctx, P, o = {}) {
-  const { x = 0, y = 0, h = 300, face = 1, suit = 0, bite = [-6, -30], line = '#fff', time = 0, stand = true, tone = null, hair = null, skin = null, red = RED, amp = 0.3, weight = 0.95, alpha = 1, fps = 8, screen = null, furLine = null, rot = 0, win = null } = o
+  const { x = 0, y = 0, h = 300, face = 1, suit = 0, bite = [-6, -30], line = '#fff', time = 0, stand = true, tone = null, hair = null, skin = null, feat = null, skinOn = null, red = RED, amp = 0.3, weight = 0.95, alpha = 1, fps = 8, screen = null, furLine = null, rot = 0, win = null } = o
   const m = ctx.getTransform(); const dpr = Math.hypot(m.a, m.b); const s = h / 100; const [wx, wy, wx1, wy1] = win || [-78, -78, 78, 78] // the window is in his own units, from the hip
   const W = Math.ceil((wx1 - wx) * s * dpr); const H = Math.ceil((wy1 - wy) * s * dpr)
   if (W < 4 || W > 6000) return
   K.f = Math.floor(time * fps) % 4; K.line = line; K.w = weight; K.amp = amp
-  S.tone = tone; S.hair = hair; S.skin = skin; S.screen = screen; S.furLine = furLine || FUR_D
+  S.tone = tone; S.hair = hair; S.screen = screen; S.furLine = furLine || FUR_D
   const b = Math.sin(time * 1.7) * 0.5 * P.breathe
   const Q = P.breathe ? { ...P, bend: P.bend + b * 0.35, aF: [P.aF[0] + b, P.aF[1] + b], aN: [P.aN[0] - b, P.aN[1] - b], headA: P.headA + b * 0.8 } : P
   const cy = stand ? -reach(Q) : 0
   const paint = (B, st) => {
     const c = B.getContext('2d'); c.setTransform(s * dpr, 0, 0, s * dpr, -wx * s * dpr, -wy * s * dpr); K.use(c)
+    S.skin = (st && skinOn) || skin; S.feat = st || !skinOn ? feat : null // while he changes, the friendly face arrives with the suit
     S.red = typeof red === 'string' ? red : red(c, s * dpr); figure(Q, face, st)
   }
   ctx.save(); ctx.globalAlpha *= alpha; ctx.translate(x + P.x * s, y + (cy + P.y) * s); if (rot) ctx.rotate(rot)

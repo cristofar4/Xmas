@@ -34,7 +34,7 @@ function build (pin) {
     const jump = Math.max(0, Math.sin(seg(u, 1.3, 1.44) * Math.PI)) * h * 0.06; const flip = turn > 0 && turn < 1 ? Math.max(0.03, Math.abs(Math.cos(turn * Math.PI))) : 1
     g.save(); g.translate(x, y); g.scale(1, 0.12); const s = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.4); s.addColorStop(0, 'rgba(70,92,106,.5)'); s.addColorStop(1, 'rgba(70,92,106,0)'); g.fillStyle = s; g.fillRect(-h, -h, h * 2, h * 2); g.restore()
     const pose = behind ? { ...P.back, headA: i, aF: [-17 - i, -9 - i], aN: [17 + i, 9 + i] } : { ...P.stand, headA: 16 + i, lookY: 0.6, lookX: 0.4, mouth: 'smile', brow: 0.5, aN: [-6, 10], aF: [12, 26] }
-    g.save(); g.translate(x, y - jump); g.scale(flip, 1); Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, line: '#40151a', furLine: '#cbb9a4', skin: '#f6eadf', weight: lerp(0.95, 0.72, mv), amp: 0.26 }); g.restore()
+    g.save(); g.translate(x, y - jump); g.scale(flip, 1); Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, line: '#40151a', furLine: '#cbb9a4', skin: '#fdeee0', feat: '#3a141a', weight: lerp(0.95, 0.72, mv), amp: 0.26 }); g.restore()
     rise(wl, seg(u, 1.95, 2.4)); line.style.visibility = u > 1.9 ? 'inherit' : 'hidden'
   }
   return { size, update }

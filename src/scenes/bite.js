@@ -45,13 +45,13 @@ function build (pin) {
     if (open <= 0) { const v = g.createRadialGradient(nx, ny - h * 0.3, h * 0.1, nx, ny - h * 0.3, Math.hypot(W, H) * 0.75); v.addColorStop(0, 'rgba(120,0,10,.35)'); v.addColorStop(1, 'rgba(60,0,6,.62)'); g.fillStyle = v; g.fillRect(0, 0, W, H) } else if (open < 1) { g.fillStyle = `rgba(80,0,8,${0.42 * (1 - open)})`; g.globalCompositeOperation = 'source-atop'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over' }
     part(false)
     const Q = { ...pose, aF: [pose.aF[0] + w1, pose.aF[1] + w2 * 1.6], aN: [pose.aN[0] + w2, pose.aN[1] - w1 * 1.6], lF: [pose.lF[0] + w2, pose.lF[1] - w1, pose.lF[2]], lN: [pose.lN[0] - w1, pose.lN[1] + w2, pose.lN[2]] }
-    Norm.draw(g, Q, { x: nx, y: ny, h, stand: false, time: t, suit, rot: roll, bite: [-5, -31], weight: lerp(0.72, 0.95, far), line: '#fff', tone: open > 0 ? `rgba(18,46,60,${0.55 * open})` : null, skin: open > 0 ? `rgba(18,46,60,${0.62 * open})` : null })
+    Norm.draw(g, Q, { x: nx, y: ny, h, stand: false, time: t, suit, rot: roll, bite: [-5, -31], weight: lerp(0.72, 0.95, far), line: '#fff', tone: open > 0 ? `rgba(18,46,60,${0.55 * open})` : null, skin: open > 0 ? `rgba(18,46,60,${0.62 * open})` : null, skinOn: '#fdeee0', feat: '#3a141a' })
     part(true)
     // where she is
     const r = Math.min(W, H) * (tall ? 0.056 : 0.044)
     if (u < 1.75) { // on his shoulder, then away with the end of the thread
-      const s = Norm.at(pose, 'head', { x: nx, y: ny, h, stand: false }); const k = io(seg(u, 1.45, 1.75)); const o = orbit(0); const x = lerp(s[0] - h * 0.105, o[0], k); const y = lerp(s[1] + h * 0.055, o[1], k) - Math.sin(k * Math.PI) * h * 0.1
-      if (u > 0.78) Itsy.draw(g, { x, y, r: r * lerp(0.95, 1, k), t, legs: 1, eyes: 1, look: [0.8, 0.5], wing: 0.9, flap: Math.sin(t * 16) * 0.55, span: 1.35, fly: true, tilt: -0.3 })
+      const s = Norm.at(pose, 'head', { x: nx, y: ny, h, stand: false }); const k = io(seg(u, 1.45, 1.75)); const o = orbit(0); const x = lerp(s[0] - h * 0.122, o[0], k); const y = lerp(s[1] + h * 0.082, o[1], k) - Math.sin(k * Math.PI) * h * 0.1
+      if (u > 0.78) Itsy.draw(g, { x, y, r: r * lerp(0.95, 1, k), t, legs: 1, eyes: 1, look: [0.8, lerp(-0.4, 0.4, k)], wing: lerp(0.9, 1, k), flap: Math.sin(t * 16) * lerp(0.26, 0.6, k), span: lerp(1.2, 1.35, k), fly: true, tilt: lerp(0.62, Math.sin(t * 2) * 0.2, k) }) // her wings stay off his face: the yell is the joke
     } else if (gone < 1) { const o = run < 1 ? orbit(run) : orbit(1); Itsy.draw(g, { x: o[0] + gone * W * 0.5, y: o[1] - gone * H * 0.7, r: r * (0.88 + 0.2 * o[2]) * (1 - gone * 0.4), t, legs: 1, eyes: 1, look: [0, 0.4], wing: 1, flap: Math.sin(t * 14) * 0.6, span: 1.35, fly: true, tilt: Math.sin(t * 2) * 0.2 }) }
     // words
     const s1 = seg(u, 0.84, 0.98); const oo = 1 - seg(u, 1.4, 1.62); ow.style.opacity = s1 > 0 ? oo : 0; ow.style.visibility = s1 > 0 && oo > 0 ? 'inherit' : 'hidden'; ow.style.transform = `translate(${Math.sin(t * 70) * shake * 12}px,${Math.cos(t * 63) * shake * 10}px) rotate(${lerp(-14, -5, back(s1))}deg) scale(${lerp(2.6, 1, back(s1, 1.2)) * (1 + (1 - oo) * 0.4)})`

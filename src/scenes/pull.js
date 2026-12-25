@@ -24,7 +24,7 @@ function build (pin) {
     // Norm
     const nh = tall ? Math.min(H * 0.4, W * 0.92) : H * 0.62; const nx = X(tall ? 0.4 : 0.34); const w1 = moving > 0 ? 0.5 + 0.5 * Math.sin(t * 6) : tug * work
     let pose = Norm.mix(P.pull1, P.pull2, w1); const call = hump(u, 1.45, 1.55, 1.72, 1.86); if (call > 0) pose = Norm.mix(pose, { ...P.look, aN: [96, 150], hN: 'open', aF: [64, 88], hF: 'fist', mouth: 'yell', headA: -10 }, call)
-    const no = { x: nx - w1 * nh * 0.02, y: floor, h: nh, face: 1, time: t, suit: 1, skin: 'rgba(6,58,40,.85)', red: '#d3141f' }
+    const no = { x: nx - w1 * nh * 0.02, y: floor, h: nh, face: 1, time: t, suit: 1, skin: '#fdeee0', feat: '#3a141a', red: '#d3141f' }
     const hF = Norm.at(pose, 'hF', no); const hN = Norm.at(pose, 'hN', no); const rw = Math.max(9, nh * 0.036)
     // the mountain on the far end
     const pw = tall ? W * 1.36 : Math.min(H * 1.16, W * 0.72); const ph = pw * 1143 / 1700; const stop = tall ? 3.5 : 3.71; const px = X(lerp(5.1, stop, out(arrive))); const over = arrive >= 1 ? Math.exp(-(u - 3.85) * 9) * Math.sin((u - 3.85) * 34) : 0; const sink = io(seg(u, 3.9, 4.35)); const pb = floor + H * 0.03 + sink * H * (tall ? 0.035 : 0.115)
@@ -55,7 +55,7 @@ function build (pin) {
     const wait = tall ? 0.13 : 0; const up = seg(u, 3.88 + wait, 4.18 + wait); const mh = tall ? Math.min(H * 0.27, W * 0.6) : H * 0.4; const topY = pb - ph * 0.92; const fly = seg(u, 3.86 + wait, 4.3 + wait)
     if (px < W * 1.8) {
       shadow(px, pb - ph * 0.02, pw * 0.56, 0.6)
-      if (up > 0) { const sp = { ...P.selfie, headA: P.selfie.headA + Math.sin(t * 2) * 2 }; Norm.draw(g, sp, { x: px + pw * 0.05, y: topY + ph * 0.13 + (1 - back(up, 1.2)) * mh * 1.1, h: mh, stand: false, time: t, suit: 1, skin: 'rgba(6,58,40,.9)', red: '#d3141f', screen: 'rgba(210,240,255,.95)' }) }
+      if (up > 0) { const sp = { ...P.selfie, headA: P.selfie.headA + Math.sin(t * 2) * 2 }; Norm.draw(g, sp, { x: px + pw * 0.05, y: topY + ph * 0.13 + (1 - back(up, 1.2)) * mh * 1.1, h: mh, stand: false, time: t, suit: 1, skin: '#fdeee0', feat: '#3a141a', red: '#d3141f', screen: 'rgba(210,240,255,.95)' }) }
       g.save(); g.translate(px, pb); g.rotate(over * 0.03 + (moving ? Math.sin(t * 17) * 0.004 : 0)); g.scale(1 + Math.abs(over) * 0.02, 1 - Math.abs(over) * 0.03); if (pile.ok) g.drawImage(pile, -pw / 2, -ph, pw, ph); g.restore()
       // the rope goes round it
       const ry = ropeY + over * 8 + (pb - floor - H * 0.03); const p = []; for (let i = 0; i <= 30; i++) { const q = i / 30; p.push([left + pw * (0.035 + 0.9 * q), ry + Math.sin(q * Math.PI) * ph * 0.1 + Math.sin(q * 11) * 2]) } strip(g, jute, p, rw * 0.92, 90)

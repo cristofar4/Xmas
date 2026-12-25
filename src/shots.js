@@ -4,7 +4,7 @@ import * as Norm from './norm.js'
 import * as Itsy from './itsy.js'
 
 const P = Norm.POSES; const S = 900
-const base = { suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#cf1420', skin: '#fbeee2', weight: 0.9 }
+const base = { suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#cf1420', skin: '#fdeee0', feat: '#3a141a', weight: 0.9 }
 const soft = (g, x, y, w, h, a = 0.35) => { g.save(); g.translate(x, y); g.scale(1, h / w); const s = g.createRadialGradient(0, 0, 0, 0, 0, w); s.addColorStop(0, `rgba(10,8,14,${a})`); s.addColorStop(1, 'rgba(10,8,14,0)'); g.fillStyle = s; g.fillRect(-w, -w, w * 2, w * 2); g.restore() }
 export const SHOTS = [
   { bg: 'shot-cup', cap: 'Two sugars and a towel.', draw (g, t) {

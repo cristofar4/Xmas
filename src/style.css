@@ -66,7 +66,10 @@ a{color:inherit}
 /* 3 bite */
 #bite{--bg:#9c0b16}
 #bite .ow{position:absolute;left:calc(var(--gut)*.6);top:22%;font-weight:800;font-size:min(27vw,54vh);line-height:.8;letter-spacing:-.06em;transform-origin:30% 60%}
-#bite .big{position:absolute;left:var(--gut);bottom:clamp(1.75rem,8vh,5.25rem);max-width:6.2em;text-shadow:0 0 40px rgba(6,24,32,.45)}
+#bite .big{position:absolute;left:var(--gut);bottom:clamp(1.75rem,8vh,5.25rem);max-width:6.2em;isolation:isolate}
+#bite .big::before{content:"";position:absolute;inset:-34% -20%;z-index:-1;background:radial-gradient(closest-side,rgba(6,24,32,.56),rgba(6,24,32,.42) 42%,rgba(6,24,32,.14) 76%,transparent);opacity:0;transition:opacity .4s}
+#bite .big[style*=inherit]::before{opacity:1}
+html:not(.tall) #bite .big.b{left:auto;right:var(--gut);bottom:auto;top:clamp(4.5rem,13vh,8.5rem);text-align:right}
 .tall #bite .ow{top:11%;font-size:41vw}
 .tall #bite .big{bottom:9%;max-width:7em;font-size:clamp(2.375rem,11vw,4rem)}
 
@@ -106,8 +109,9 @@ a{color:inherit}
 #roof .count{position:absolute;left:var(--gut);bottom:clamp(1.5rem,6vh,3.75rem);font-weight:700;font-size:clamp(1.75rem,3vw,3.125rem);letter-spacing:-.04em;font-variant-numeric:tabular-nums;opacity:0}
 #roof .done{position:absolute;right:var(--gut);top:clamp(5.375rem,13vh,8.125rem);text-align:right;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s,transform .6s,visibility 0s .6s}
 #roof .done.on{opacity:1;visibility:inherit;transform:none;transition:opacity .6s,transform .6s}
-#roof .big2{font-weight:700;font-size:clamp(2rem,4vw,4.25rem);line-height:1.02;letter-spacing:-.045em;max-width:6.4em;margin-left:auto}
+#roof .big2{font-weight:700;font-size:clamp(2rem,4vw,4.25rem);line-height:1.02;letter-spacing:-.045em;max-width:10em;margin-left:auto}
 #roof .again{margin-top:.7em;border-bottom:2px solid currentColor;padding:.2em 0 .1em;pointer-events:auto}
+.low #roof .big2{font-size:1.625rem}.low #roof .again{max-width:5.9em;margin-top:.5em;padding:0;border:0;font-size:1.0625rem;line-height:1.15;text-align:right;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}
 .tall #roof .big,.tall #roof .hint,.tall #roof .done,.tall #roof .count{top:auto;left:var(--gut);right:var(--gut);text-align:left}
 .tall #roof .big{bottom:calc(5% + 2.125rem);font-size:2rem;max-width:none}
 .tall #roof .hint{bottom:5%;font-size:1.4375rem}

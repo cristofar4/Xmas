@@ -39,11 +39,11 @@ function build (pin, scene) {
     if (tall) {
       // on a phone he sits on the corner of the card and lets his legs hang out of it
       const sx = W * 0.8; const sy = card.offsetTop + 2 + (1 - out(inn)) * H * 0.16; const sp = { ...P.sit, headA: 10 + Math.sin(t * 1.1) * 3, lookY: 0.7, lF: [84, 6 + Math.sin(t * 2.1) * 13, 4], lN: [80, -4 + Math.sin(t * 2.1 + 1.6) * 13, 0], aN: [-20, 4], aF: [30, 60], mouth: 'smile' }
-      Norm.draw(g, sp, { x: sx, y: sy + nh * 0.035, h: nh, face: -1, time: t, suit: 1, stand: false, line: '#fff', furLine: '#d9c7ae', red: '#b30d17', skin: '#f6e6d6' })
+      Norm.draw(g, sp, { x: sx, y: sy + nh * 0.035, h: nh, face: -1, time: t, suit: 1, stand: false, line: '#fff', furLine: '#d9c7ae', red: '#b30d17', skin: '#fdeee0', feat: '#3a141a' })
     } else {
       const step = Math.sin(t * 7); const w = go > 0 && go < 1 ? 1 : 0; const walk = { ...P.push, lF: [34 + step * 26, -18 + step * 14, -6], lN: [-34 - step * 26, -48 - step * 10, 40] }
       const lean = { ...P.push, lean: 20, bend: 0, eyes: 'open', mouth: 'smile', brow: 0.4, headA: 2, lF: [16, 4, 0], lN: [-20, -34, 20], lookX: 0.6, aN: [70, 96], aF: [86, 100] }
-      const rest = seg(u, 1.5, 1.72); const pose = Norm.mix(w ? walk : P.push, lean, io(rest)); const y = card.offsetTop + card.offsetHeight + H * 0.028 + (1 - out(inn)) * H * 0.16; const o = { x: 0, y, h: nh, face: 1, time: t, suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#a90c15', skin: '#f6e6d6' }
+      const rest = seg(u, 1.5, 1.72); const pose = Norm.mix(w ? walk : P.push, lean, io(rest)); const y = card.offsetTop + card.offsetHeight + H * 0.028 + (1 - out(inn)) * H * 0.16; const o = { x: 0, y, h: nh, face: 1, time: t, suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#a90c15', skin: '#fdeee0', feat: '#3a141a' }
       const hand = Norm.at(pose, 'hF', o); o.x = bx - bw * 0.44 - hand[0]
       g.save(); g.translate(o.x - nh * 0.05, y + 2); g.scale(1, 0.1); const s = g.createRadialGradient(0, 0, 0, 0, 0, nh * 0.42); s.addColorStop(0, 'rgba(60,0,4,.5)'); s.addColorStop(1, 'rgba(60,0,4,0)'); g.fillStyle = s; g.fillRect(-nh, -nh, nh * 2, nh * 2); g.restore()
       Norm.draw(g, pose, o)

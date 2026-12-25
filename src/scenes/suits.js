@@ -17,7 +17,7 @@ function build (pin) {
     g.save(); g.translate(x, y + fall); g.scale(Math.max(0.03, turn > 0 && turn < 1 ? flip : 1) * (1 + squash), 1 - squash)
     const idle = Math.sin(t * 1.4) * 1.2
     const pose = side ? { ...P.stand, headA: 16 + idle, lookY: 0.6, lookX: 0.4, mouth: 'smile', brow: 0.5, aN: [-6, 10], aF: [12, 26] } : { ...P.back, headA: idle, aF: [-17 - idle, -9], aN: [17 + idle, 9] }
-    Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, red: '#c50f1a', skin: 'rgba(96,2,12,.55)' }); g.restore()
+    Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, red: '#c50f1a', skin: '#fdeee0', feat: '#3a141a' }); g.restore()
     // the sentence stands on both sides of him
     ;[[a, wa, -1], [b, wb, 1]].forEach(([el, w, d], i) => { rise(w, seg(u, 0.86 + i * 0.1, 1.16 + i * 0.1)); const o = 1 - seg(u, 1.5, 1.68); el.style.opacity = o; el.style.visibility = o > 0 && u > 0.8 ? 'inherit' : 'hidden' })
     const k = seg(u, 1.45, 1.75); const hop = back(out(k), 1.4); dog.style.visibility = k > 0 ? 'inherit' : 'hidden'
