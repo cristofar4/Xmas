@@ -2,6 +2,7 @@ import '@fontsource-variable/parkinsans/index.css'
 import '@fontsource/gochi-hand/index.css'
 import '@fontsource/amatic-sc/700.css'
 import '@fontsource/lilita-one/index.css'
+import '@fontsource/molle/400-italic.css'
 import './style.css'
 import { add, start, seek, state, scenes, prepareScene, engine, goto } from './engine.js'
 import { $, img } from './lib.js'
@@ -9,11 +10,15 @@ import * as Itsy from './itsy.js'
 import hero from './scenes/hero.js'
 import drop from './scenes/drop.js'
 import bite from './scenes/bite.js'
+import suits from './scenes/suits.js'
+import fog from './scenes/fog.js'
+import roof from './scenes/roof.js'
+import pull from './scenes/pull.js'
 
-;[hero, drop, bite].forEach(add)
+;[hero, drop, bite, suits, fog, roof, pull].forEach(add)
 
 async function boot () {
-  const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"']
+  const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
   await Promise.all([...fonts.map(f => document.fonts.load(f).catch(() => 0)), Itsy.load(), ...[...document.querySelectorAll('#hero img')].map(i => i.decode().catch(() => 0))])
   start(); prepareScene('hero'); $('#loader').classList.add('gone'); document.documentElement.classList.add('ready')
 }
