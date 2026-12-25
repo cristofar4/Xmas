@@ -22,7 +22,7 @@ function build (pin) {
     const W = view.w; const H = view.h; const tall = view.tall; const mx = mouse.sx - 0.5; const my = mouse.sy - 0.5; const g = L.clear()
     giants.forEach((q, i) => {
       const k = seg(u, q.k.at, q.k.at + 0.62); const e = out(k); const sway = Math.sin(t * (0.5 + i * 0.07) + i * 2); const beat = q.hit ? Math.max(0, 1 - (performance.now() - q.hit) / 900) : 0
-      q.el.style.opacity = Math.min(1, k * 1.5); q.el.style.visibility = k > 0 ? 'visible' : 'hidden'
+      q.el.style.opacity = Math.min(1, k * 1.5); q.el.style.visibility = k > 0 ? 'inherit' : 'hidden'
       q.el.style.transform = `translate3d(${q.x - q.w / 2 - mx * 46 * q.k.z + sway * 5}px,${q.y - q.h / 2 + (1 - e) * H * 0.1 - my * 18 * q.k.z}px,0) scale(${lerp(0.86, 1, e) + 0.03 * seg(u, 1.2, 3) * q.k.z + beat * Math.sin(beat * 12) * 0.03}) rotate(${sway * 0.8 + beat * Math.sin(beat * 16) * 3}deg)`
     })
     const drift = (w, y, h, sp, al, off = 0) => { if (!fog.ok || al <= 0) return; g.globalAlpha = al; const x = -((t * sp + off) % w); for (let i = 0; i < 3; i++) g.drawImage(fog, x + i * w, y, w + 1, h); g.globalAlpha = 1 }
@@ -30,12 +30,12 @@ function build (pin) {
     const f = g.createLinearGradient(0, H * 0.56, 0, H * 0.86); f.addColorStop(0, 'rgba(238,243,246,0)'); f.addColorStop(1, 'rgba(238,243,246,.96)'); g.fillStyle = f; g.fillRect(0, H * 0.5, W, H * 0.5)
     // Norm is still standing where the red left him. Then he turns round.
     const h0 = tall ? Math.min(H * 0.46, W * 0.98) : H * 0.62; const y0 = H * (tall ? 0.79 : 0.9); const mv = io(seg(u, 0.82, 1.2)); const turn = seg(u, 0.86, 1.12); const behind = turn > 0.5
-    const h = lerp(h0, tall ? Math.min(H * 0.25, W * 0.6) : H * 0.42, mv); const x = W * 0.5; const y = lerp(y0, H * (tall ? 0.935 : 0.965), mv); const i = Math.sin(t * 1.3)
+    const h = lerp(h0, tall ? Math.min(H * 0.25, W * 0.6) : H * 0.42, mv); const x = W * 0.5; const y = lerp(y0, tall ? Math.min(H * 0.935, view.sh * 0.975) : H * 0.965, mv); const i = Math.sin(t * 1.3)
     const jump = Math.max(0, Math.sin(seg(u, 1.3, 1.44) * Math.PI)) * h * 0.06; const flip = turn > 0 && turn < 1 ? Math.max(0.03, Math.abs(Math.cos(turn * Math.PI))) : 1
     g.save(); g.translate(x, y); g.scale(1, 0.12); const s = g.createRadialGradient(0, 0, 0, 0, 0, h * 0.4); s.addColorStop(0, 'rgba(70,92,106,.5)'); s.addColorStop(1, 'rgba(70,92,106,0)'); g.fillStyle = s; g.fillRect(-h, -h, h * 2, h * 2); g.restore()
     const pose = behind ? { ...P.back, headA: i, aF: [-17 - i, -9 - i], aN: [17 + i, 9 + i] } : { ...P.stand, headA: 16 + i, lookY: 0.6, lookX: 0.4, mouth: 'smile', brow: 0.5, aN: [-6, 10], aF: [12, 26] }
     g.save(); g.translate(x, y - jump); g.scale(flip, 1); Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, line: '#40151a', furLine: '#cbb9a4', skin: '#f6eadf', weight: lerp(0.95, 0.72, mv), amp: 0.26 }); g.restore()
-    rise(wl, seg(u, 1.95, 2.4)); line.style.visibility = u > 1.9 ? 'visible' : 'hidden'
+    rise(wl, seg(u, 1.95, 2.4)); line.style.visibility = u > 1.9 ? 'inherit' : 'hidden'
   }
   return { size, update }
 }
@@ -43,4 +43,4 @@ function build (pin) {
 const reveal = (s, r) => {
   const m = r >= 1 ? 'none' : `linear-gradient(to top,#000 ${(r * 150 - 50).toFixed(1)}%,transparent ${(r * 150).toFixed(1)}%)`; s.pin.style.webkitMaskImage = m; s.pin.style.maskImage = m
 }
-export default { id: 'fog', leaves: [1.25, 2.5], name: 'the fog', color: '#dfeaf2', bar: '#cbd4da', span: 3.1, stop: 2.4, reveal, build }
+export default { id: 'fog', leaves: [1.25, 2.5], name: 'the fog', color: '#dfeaf2', bar: '#b9cbd6', span: 3.1, stop: 2.4, reveal, build }

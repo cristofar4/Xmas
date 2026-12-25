@@ -17,7 +17,7 @@ function build (pin) {
     const moving = seg(u, 2.05, 2.3) * (1 - seg(u, 3.8, 3.92)); const run = u * W * 1.5 * seg(u, 2.0, 2.4)
     const X = x => x * W - cam
     // the painted words
-    const at = tall ? [0, 1, 1.9, 3.02] : [0, 1.02, 2.04, 3.02]; signs.forEach((s, i) => { const x = X(at[i]); const on = x > -W * 1.1 && x < W * 1.05 && (i < 3 || arrive > 0.55); const j = i === 0 ? tug * work * (1 - moving) * 5 : 0; s.style.visibility = on ? 'visible' : 'hidden'; const z = i === 3 ? back(seg(u, 3.72, 3.86)) : 1; s.style.transform = `translate3d(${x + Math.sin(t * 50) * j}px,${Math.cos(t * 44) * j}px,0) skewX(-9deg) scale(${z})`; if (i === 3) s.style.opacity = seg(u, 3.72, 3.78) * (1 - seg(u, 4, 4.1)) })
+    const at = tall ? [0, 1, 1.9, 3.02] : [0, 1.02, 2.04, 3.02]; signs.forEach((s, i) => { const x = X(at[i]); const on = x > -W * 1.1 && x < W * 1.05 && (i < 3 || arrive > 0.55); const j = i === 0 ? tug * work * (1 - moving) * 5 : 0; s.style.visibility = on ? 'inherit' : 'hidden'; const z = i === 3 ? back(seg(u, 3.72, 3.86)) : 1; s.style.transform = `translate3d(${x + Math.sin(t * 50) * j}px,${Math.cos(t * 44) * j}px,0) skewX(-9deg) scale(${z})`; if (i === 3) s.style.opacity = seg(u, 3.72, 3.78) * (1 - seg(u, 4, 4.1)) })
     wall.style.transform = `translate3d(${-(cam * 0.12 % (W * 0.4))}px,0,0)`
     const shadow = (x, y, w, a = 0.42) => { g.save(); g.translate(x, y); g.scale(1, 0.13); const s = g.createRadialGradient(0, 0, 0, 0, 0, w); s.addColorStop(0, `rgba(2,30,20,${a})`); s.addColorStop(0.55, `rgba(2,30,20,${a * 0.5})`); s.addColorStop(1, 'rgba(2,30,20,0)'); g.fillStyle = s; g.fillRect(-w, -w, w * 2, w * 2); g.restore() }
     const put = (i, x, y, w, rot = 0, dark = 0) => { if (!i.ok) return; const h = w * i.height / i.width; g.save(); g.translate(x, y - h / 2); g.rotate(rot); g.drawImage(i, -w / 2, -h / 2, w, h); g.restore() }
@@ -64,7 +64,7 @@ function build (pin) {
       if (fly > 0) gifts.forEach((q, i) => { const e = clamp(fly * 1.25 - i * 0.05); const a = [-0.98, -0.62, 0.42, 0.7, 0.98][i]; const hop = Math.sin(e * Math.PI * 0.62) * (tall ? H * 0.23 : H * 0.36) * (0.75 + rand(i + 1) * 0.45); const w = pw * (tall ? 0.15 : 0.115); const fx = px + pw * a * (0.28 + 0.24 * e); const fy = topY + ph * 0.3 - hop + Math.sin(t * 1.4 + i * 1.9) * 9; g.globalAlpha = clamp(e * 7); put(q, fx, fy, w, Math.sin(i * 7) * 0.5 + Math.sin(t * 0.8 + i) * 0.14 + e * 0.6); g.globalAlpha = 1 })
     }
     // gold lettering, delivered by Itsy
-    const x1 = seg(u, 4.1, 4.62); xmas.style.visibility = x1 > 0 ? 'visible' : 'hidden'; xmas.style.clipPath = `inset(-20% ${(1 - io(x1)) * 104}% -30% -4%)`
+    const x1 = seg(u, 4.1, 4.62); xmas.style.visibility = x1 > 0 ? 'inherit' : 'hidden'; xmas.style.clipPath = `inset(-20% ${(1 - io(x1)) * 104}% -30% -4%)`
     if (x1 > 0) { const r = xmas._r || (xmas._r = {}); if (r.w !== W || r.h !== H) { const q = xmas.getBoundingClientRect(); Object.assign(r, { w: W, h: H, x: q.left, y: q.top, W: q.width, H: q.height }) } const q = io(x1); const rr = Math.min(W, H) * 0.036; const rest = io(seg(x1, 0.8, 1)); Itsy.draw(g, { x: lerp(r.x + r.W * q + rr * 1.5, tall ? W * 0.855 : r.x + r.W * 1.02 + rr * 1.6, rest), y: lerp(r.y + r.H * (0.42 + 0.2 * Math.sin(q * 16)), r.y + r.H * (tall ? 0.2 : 0.3), rest) + Math.sin(t * 2.2) * 5, r: rr, t, legs: 1, eyes: 1, look: [-0.8, 0.2], wing: 1, flap: Math.sin(t * 14) * 0.6, span: 1.35, fly: true }) }
   }
   return { update, size () { xmas._r = null } }

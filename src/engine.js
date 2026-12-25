@@ -1,5 +1,5 @@
 /* The stage. Every scene is pinned; scrolling moves the story, not the page. */
-import { clamp, view, mouse, layers, calm, io, lerp } from './lib.js'
+import { clamp, view, mouse, layers, calm, io, lerp, fit } from './lib.js'
 
 export const scenes = []
 /* pages for people who asked their device for less motion */
@@ -19,10 +19,9 @@ export function add (def) {
 let sharp = 2; let load = 16; let tired = 0
 export function measure () {
   const w = document.documentElement.clientWidth; const h = probe.offsetHeight || innerHeight; const sh = Math.min(h, probeS.offsetHeight || h)
-  const dpr = Math.min(sharp, devicePixelRatio || 1); const same = w === view.w && h === view.h && dpr === view.dpr
+  const dpr = Math.min(sharp, devicePixelRatio || 1); const same = w === view.w && h === view.h && sh === view.sh && dpr === view.dpr
   if (same && view.ready) return
-  view.w = w; view.h = h; view.sh = sh; view.tall = h > w * 1.05; view.dpr = dpr; view.ready = true
-  document.documentElement.classList.toggle('tall', view.tall)
+  fit(w, h, sh); view.dpr = dpr; view.ready = true
   let y = 0
   for (const s of scenes) {
     s.len = view.tall && s.spanTall ? s.spanTall : s.span; s.top = y; y += s.len

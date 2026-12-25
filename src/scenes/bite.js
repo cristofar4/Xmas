@@ -54,8 +54,8 @@ function build (pin) {
       if (u > 0.78) Itsy.draw(g, { x, y, r: r * lerp(0.95, 1, k), t, legs: 1, eyes: 1, look: [0.8, 0.5], wing: 0.9, flap: Math.sin(t * 16) * 0.55, span: 1.35, fly: true, tilt: -0.3 })
     } else if (gone < 1) { const o = run < 1 ? orbit(run) : orbit(1); Itsy.draw(g, { x: o[0] + gone * W * 0.5, y: o[1] - gone * H * 0.7, r: r * (0.88 + 0.2 * o[2]) * (1 - gone * 0.4), t, legs: 1, eyes: 1, look: [0, 0.4], wing: 1, flap: Math.sin(t * 14) * 0.6, span: 1.35, fly: true, tilt: Math.sin(t * 2) * 0.2 }) }
     // words
-    const s1 = seg(u, 0.84, 0.98); const oo = 1 - seg(u, 1.4, 1.62); ow.style.opacity = s1 > 0 ? oo : 0; ow.style.visibility = s1 > 0 && oo > 0 ? 'visible' : 'hidden'; ow.style.transform = `translate(${Math.sin(t * 70) * shake * 12}px,${Math.cos(t * 63) * shake * 10}px) rotate(${lerp(-14, -5, back(s1))}deg) scale(${lerp(2.6, 1, back(s1, 1.2)) * (1 + (1 - oo) * 0.4)})`
-    ;[[1.78, 2.32], [2.55, 3.25]].forEach(([a, z], i) => { lines[i].style.visibility = u > a - 0.05 && u < z + 0.2 ? 'visible' : 'hidden'; lines[i].style.opacity = 1 - seg(u, z, z + 0.16); rise(ws[i], seg(u, a, a + 0.36)) })
+    const s1 = seg(u, 0.84, 0.98); const oo = 1 - seg(u, 1.4, 1.62); ow.style.opacity = s1 > 0 ? oo : 0; ow.style.visibility = s1 > 0 && oo > 0 ? 'inherit' : 'hidden'; ow.style.transform = `translate(${Math.sin(t * 70) * shake * 12}px,${Math.cos(t * 63) * shake * 10}px) rotate(${lerp(-14, -5, back(s1))}deg) scale(${lerp(2.6, 1, back(s1, 1.2)) * (1 + (1 - oo) * 0.4)})`
+    ;[[1.78, 2.32], [2.55, 3.25]].forEach(([a, z], i) => { lines[i].style.visibility = u > a - 0.05 && u < z + 0.2 ? 'inherit' : 'hidden'; lines[i].style.opacity = 1 - seg(u, z, z + 0.16); rise(ws[i], seg(u, a, a + 0.36)) })
   }
   return { size, update }
 }
@@ -64,4 +64,4 @@ const reveal = (s, r) => {
   const k = seg(r, 0.42, 0.8); s.pin.style.opacity = r >= 0.86 ? '' : seg(r, 0.5, 0.78)
   s.pin.style.clipPath = r >= 0.86 ? 'none' : `circle(${(dive.r * lerp(0.6, 1, k)).toFixed(1)}px at ${(dive.x * 100).toFixed(2)}% ${(dive.y * 100).toFixed(2)}%)`
 }
-export default { id: 'bite', leaves: [1.15, 2.95, 3.6], name: 'the bite', color: '#ff4b3a', bar: '#8e0a14', span: 3.7, stop: 1.1, reveal, build }
+export default { id: 'bite', leaves: [1.15, 2.95, 3.6], name: 'the bite', color: '#ff4b3a', bar: '#951216', span: 3.7, stop: 1.1, reveal, build }

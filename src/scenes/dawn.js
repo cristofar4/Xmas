@@ -53,7 +53,7 @@ function build (pin) {
       const live = clamp(boost * 2); const br = k * (tall ? 2.5 : 2.7); const len = y0 - k * 42; const a = Math.sin(t * 1.25) * 0.045 + mx * 0.05; const px = Math.min(W - br * (tall ? 1.7 : 2.6), x0 + k * (tall ? 38.5 : 45)); const X = px - Math.sin(a) * len; const Y = -br * 3 + s * (len * Math.cos(a) + br * 3)
       Itsy.draw(g, { x: X, y: Y, r: br, t, tilt: a * 2.4, thread: [px, -10, 0], silk: 'rgba(255,255,255,.75)', legs: live, eyes: live, look: [-1, 0] })
     }
-    rise(w, seg(u, 0.72, 1.16)); line.style.opacity = seg(u, 1.08, 1.3); btn.style.opacity = seg(u, 1.16, 1.36); btn.style.visibility = u > 1.16 ? 'visible' : 'hidden'
+    rise(w, seg(u, 0.72, 1.16)); line.style.opacity = seg(u, 1.08, 1.3); btn.style.opacity = seg(u, 1.16, 1.36); btn.style.visibility = u > 1.16 ? 'inherit' : 'hidden'
     void r
   }
   return { size, update }
@@ -64,4 +64,4 @@ const reveal = (s, r) => {
   const W = view.w; const H = view.h; const e = r * r * (1.6 - 0.6 * r); const x = mid[0] * W; const y = lerp(H * 1.16, mid[1] * H, io(seg(r, 0, 0.9))); const R = lerp(H * 0.13, Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 90, e)
   s.pin.style.clipPath = `circle(${R.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; sun.style.display = 'block'; sun.style.opacity = 1 - seg(r, 0.86, 1); sun.style.background = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px,rgba(255,170,90,0) ${(R * 0.42).toFixed(1)}px,rgba(255,176,96,.55) ${(R * 0.8).toFixed(1)}px,#ffe9b8 ${(R - 14).toFixed(1)}px,#fffaf0 ${R.toFixed(1)}px)`
 }
-export default { id: 'dawn', name: 'morning', color: '#ff6a5e', bar: '#1d49c9', span: 2.25, stop: 1.4, reveal, build }
+export default { id: 'dawn', name: 'morning', color: '#ff6a5e', bar: '#2257c5', span: 2.25, stop: 1.4, reveal, build }

@@ -54,7 +54,7 @@ function build (pin, scene) {
     const fall = (from, to, big) => { g.fillStyle = '#ffe9e6'; for (let i = from; i < to; i++) { const f = flakes[i]; const y = ((f.y + t * f.v * big) % 1.05) * H; const x = ((f.x + Math.sin(t * 0.5 + f.w) * 0.02 + t * 0.008 * big + 10) % 1.04 - 0.02) * W; g.globalAlpha = 0.75; g.beginPath(); g.arc(x, y, f.s * big, 0, TAU); g.fill() } g.globalAlpha = 1 }
     fall(0, 62, 1)
     // the ledge and Norm on its corner
-    const apex = tall ? [W * 0.66, H * 0.79] : [W * 0.775, H * 0.835]; const lw = tall ? W * 1.7 : W * 0.78; const lh = lw * 855 / 1400; const ly = (1 - out(seg(u, 0.35, 1))) * H * 0.3
+    const apex = tall ? [W * 0.66, Math.min(H * 0.79, view.sh * 0.8)] : [W * 0.775, H * 0.835]; const lw = tall ? W * 1.7 : W * 0.78; const lh = lw * 855 / 1400; const ly = (1 - out(seg(u, 0.35, 1))) * H * 0.3
     if (pics.ledge.ok) g.drawImage(pics.ledge, apex[0] - lw * 0.4205 - mx * 34, apex[1] - lh * 0.0085 + ly, lw, lh)
     const h = tall ? Math.min(H * 0.33, W * 0.74) : H * 0.57; const act = shots.find(s => t >= s.t - 0.16 && t < s.t + 0.5); const th = act ? (t < act.t ? seg(t, act.t - 0.16, act.t) : 1 - io(seg(t, act.t + 0.16, act.t + 0.5))) : 0
     const tug = seg(u, scene.len, scene.len + 0.95); const nx = apex[0] - mx * 34 + h * 0.04; const ny = apex[1] + ly + h * 0.02
@@ -81,10 +81,10 @@ function build (pin, scene) {
     sparks = sparks.filter(s => t - s.t < 0.9); for (const s of sparks) { const q = (t - s.t) / 0.9; const d = s.v * out(q); g.globalAlpha = 1 - q; g.fillStyle = '#ffd796'; g.beginPath(); g.arc(s.x + Math.cos(s.a) * d, s.y + Math.sin(s.a) * d + q * q * 60, s.r, 0, TAU); g.fill() } g.globalAlpha = 1
     won += ((hits === 12 ? 1 : 0) - won) * Math.min(1, dt * 3); fall(62, 90, 2.1)
     if (u > 1.45 && u < 2.6 && !auto && dt) { auto = true; if (!hits) fire(5) }
-    const o1 = seg(u, 0.9, 1.3); rise(wh, o1); head.style.opacity = hits === 12 ? 0 : 1; head.style.visibility = u > 0.85 && hits < 12 ? 'visible' : 'hidden'; const fo = seg(u, 1.1, 1.35) * (1 - seg(u, scene.len, scene.len + 0.2)); hint.style.opacity = hits === 12 ? 0 : fo; count.style.opacity = hits === 12 ? 0 : fo; box.style.visibility = u > 0.9 && u < scene.len + 0.1 ? 'visible' : 'hidden'
+    const o1 = seg(u, 0.9, 1.3); rise(wh, o1); head.style.opacity = hits === 12 ? 0 : 1; head.style.visibility = u > 0.85 && hits < 12 ? 'inherit' : 'hidden'; const fo = seg(u, 1.1, 1.35) * (1 - seg(u, scene.len, scene.len + 0.2)); hint.style.opacity = hits === 12 ? 0 : fo; count.style.opacity = hits === 12 ? 0 : fo; box.style.visibility = u > 0.9 && u < scene.len + 0.1 ? 'inherit' : 'hidden'
   }
   say(); return { size, update }
 }
 /* a red moon rises in the fog, and the night opens out of it */
 const reveal = (s, r) => { const R = Math.hypot(Math.max(moon.x, 1 - moon.x) * view.w, Math.max(moon.y, 1 - moon.y) * view.h); const m = moon.r * view.h * 0.985; const k = r < 0.4 ? m * out(seg(r, 0.05, 0.36)) : lerp(m, R, Math.pow(seg(r, 0.4, 1), 2.4)); s.pin.style.clipPath = r >= 1 ? 'none' : `circle(${k.toFixed(1)}px at ${(moon.x * 100).toFixed(2)}% ${(moon.y * 100).toFixed(2)}%)` }
-export default { id: 'roof', name: 'the rooftops', color: '#ff9d2e', bar: '#0a0f2c', span: 2.9, stop: 1.6, reveal, build }
+export default { id: 'roof', name: 'the rooftops', color: '#ff9d2e', bar: '#3b102d', span: 2.9, stop: 1.6, reveal, build }

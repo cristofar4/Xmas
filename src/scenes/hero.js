@@ -37,7 +37,7 @@ function build (pin) {
     h1.style.transform = `translate3d(${(-dx * 0.25 * b).toFixed(2)}px,0,0)`
     photos[1].firstElementChild.style.transform = `translate3d(${dx * 0.7}px,${dy * 0.7}px,0)`
     show(sub, 1 - seg(u, 0.12, 0.42), -40 * seg(u, 0.1, 0.45)); show(hint, (1 - seg(u, 0.05, 0.3)) * drop)
-    ;[[0.45, 1.25], [1.45, 2.45]].forEach(([a, z2], n) => { say[n].style.opacity = 1 - seg(u, z2 - 0.05, z2 + 0.18); say[n].style.visibility = u > a - 0.1 && u < z2 + 0.2 ? 'visible' : 'hidden'; rise(lines[n], seg(u, a, a + 0.4)) })
+    ;[[0.45, 1.25], [1.45, 2.45]].forEach(([a, z2], n) => { say[n].style.opacity = 1 - seg(u, z2 - 0.05, z2 + 0.18); say[n].style.visibility = u > a - 0.1 && u < z2 + 0.2 ? 'inherit' : 'hidden'; rise(lines[n], seg(u, a, a + 0.4)) })
     const g = L.clear(); g.translate(dot.x, dot.y); g.scale(dot.k, dot.k); g.translate(-dot.x, -dot.y)
     const wake = seg(u, 0.75, 1.0); const legs = seg(u, 1.35, 2.15); const twitch = hump(u, 0.55, 0.62, 0.95, 1.05) * Math.sin(t * 34) * 0.05
     const bx = dot.x + Math.sin(t * 0.9) * dot.r * 0.03 + sw * dot.r * 0.55 + dx * 0.05; const by = lerp(-dot.r * 3, dot.y, drop < 1 ? back(drop, 0.9) : 1)
@@ -51,4 +51,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'hero', leaves: [0, 0.95, 2.3], name: 'bitten', color: '#e0202a', bar: '#231711', span: 2.5, stop: 0, build }
+export default { id: 'hero', leaves: [0, 0.95, 2.3], name: 'bitten', color: '#e0202a', bar: '#4b3222', span: 2.5, stop: 0, build }

@@ -69,8 +69,8 @@ function build (pin, scene) {
     // him, then everything that happened to him, from the head outwards
     const g = L.clear(); const him = P0.him; const rise0 = 1 - out(seg(u, 0.6, 1.02)); g.save(); g.translate(0, rise0 * H * 0.7); himself(g, him, t); g.restore()
     wall(g, P0.list, t, seg(u, 0.84, 1.66), { w: tall ? 3.1 : 2.9 })
-    const hot = P0.list.find(p => p.hot && p.say); if (hot && u > 1.4) { g.save(); g.font = `400 ${tall ? 19 : 23}px "Gochi Hand"`; const tw = g.measureText(hot.say).width / 2 + 12; g.translate(clamp(hot.x, tw + 6, W - tw - 6), Math.min(H - 20, hot.y + hot.r + 12)); g.rotate(-0.03); g.fillStyle = INK; g.fillRect(-tw, -15, tw * 2, 29); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(hot.say, 0, 1); g.restore() }
-    hits.style.visibility = u > 1.4 ? 'visible' : 'hidden'
+    const hot = P0.list.find(p => p.hot && p.say); if (hot && u > 1.4) { g.save(); const f = (tall ? 19 : 23) * view.k; g.font = `400 ${f}px "Gochi Hand"`; const tw = g.measureText(hot.say).width / 2 + f * 0.55; g.translate(clamp(hot.x, tw + 6, W - tw - 6), Math.min(H - 20, hot.y + hot.r + 12)); g.rotate(-0.03); g.fillStyle = INK; g.fillRect(-tw, -f * 0.68, tw * 2, f * 1.32); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(hot.say, 0, 1); g.restore() }
+    hits.style.visibility = u > 1.4 ? 'inherit' : 'hidden'
     rise(w, seg(u, 0.78, 1.2)); line.style.opacity = seg(u, 1.2, 1.42)
     // the mug turns half way and back, or follows a finger
     if (u > 0.4) wake()
@@ -78,9 +78,9 @@ function build (pin, scene) {
       const now = performance.now() / 1000; const ph = (t * 0.085) % 1; const idle = calm ? 0 : io(clamp(ph < 0.5 ? (ph - 0.18) / 0.2 : (0.88 - ph) / 0.2)); if (!held) { const aim = now - touched > 4 ? idle * Math.PI : clamp(Math.round(turn / Math.PI)) * Math.PI; if (now - touched > 4) { turn += (aim - turn) * (1 - Math.exp(-dt * 1.4)); v = 0 } else { v += (aim - turn) * dt * 9; v *= Math.exp(-dt * 3); turn += v * dt } }
       mug.draw(clamp(turn, -0.12, Math.PI + 0.12))
     }
-    const pop = back(m, 1.2); mugEl.style.visibility = m > 0 ? 'visible' : 'hidden'; mugEl.style.transform = `translate3d(${-mx * 16}px,${(1 - pop) * H * 0.6}px,0) rotate(${(1 - pop) * 14 - 3}deg)`; tip.style.opacity = seg(u, 1.44, 1.62)
+    const pop = back(m, 1.2); mugEl.style.visibility = m > 0 ? 'inherit' : 'hidden'; mugEl.style.transform = `translate3d(${-mx * 16}px,${(1 - pop) * H * 0.6}px,0) rotate(${(1 - pop) * 14 - 3}deg)`; tip.style.opacity = seg(u, 1.44, 1.62)
     void pic
   }
   return { size, update }
 }
-export default { id: 'wall', name: 'back to Norm', color: '#f4f1ea', bar: '#d5d2cd', span: 2.5, stop: 1.75, build }
+export default { id: 'wall', name: 'back to Norm', color: '#f4f1ea', bar: '#e2ded6', span: 2.5, stop: 1.75, build }

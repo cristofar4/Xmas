@@ -30,12 +30,12 @@ function build (pin, scene) {
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = `${c.f}px "Gochi Hand"`; g.fillStyle = big ? '#1d1512' : '#a4b0bd'; g.fillText(c.n, c.x, c.y + 1)
     g.font = `${c.f2}px "Gochi Hand"`; g.fillStyle = big ? (c.note.startsWith('nice') ? '#0b7a49' : '#c8141d') : '#bac5cf'; g.fillText(c.note, c.x, c.y + c.f * 0.92)
   }
-  const fitText = c => { const g = names.x; const f = view.tall ? 12.5 : 13.5; g.font = '100px "Gochi Hand"'; c.w = g.measureText(c.n).width / 100; const lim = R / Z; c.f = Math.min(f, lim * 1.72 / Math.max(0.1, c.w)); c.f2 = Math.min(f * 0.72, lim * 1.62 / Math.max(0.1, g.measureText(c.note).width / 100)) }
+  const fitText = c => { const g = names.x; const f = (view.tall ? 12.5 : 13.5) * view.k; g.font = '100px "Gochi Hand"'; c.w = g.measureText(c.n).width / 100; const lim = R / Z; c.f = Math.min(f, lim * 1.72 / Math.max(0.1, c.w)); c.f2 = Math.min(f * 0.72, lim * 1.62 / Math.max(0.1, g.measureText(c.note).width / 100)) }
   const rule = (g, x0, y0, x1, y1) => { g.beginPath(); for (let x = Math.floor(x0 / cw) * cw; x <= x1; x += cw) { g.moveTo(x, y0); g.lineTo(x, y1) } for (let y = Math.floor(y0 / ch) * ch; y <= y1; y += ch) { g.moveTo(x0, y); g.lineTo(x1, y) } g.stroke() }
   const ledger = () => { const g = names.clear(); g.strokeStyle = '#e6ecf1'; g.lineWidth = 1; rule(g, 0, 0, view.w, view.h); cells.forEach(c => c.show && entry(g, c, false)) }
   function size () {
     const W = view.w; const H = view.h; const tall = view.tall; page.style.transform = 'none'
-    cw = tall ? W / Math.round(W / 138) : W / Math.round(W / 124); ch = tall ? 46 : 52; R = tall ? Math.min(W * 0.17, H * 0.085) : Math.min(H * 0.125, W * 0.075); Z = tall ? 2.9 : 3.1; nh = tall ? Math.min(H * 0.235, W * 0.52) : H * 0.36
+    cw = tall ? W / Math.max(2, Math.round(W / 138 / view.k)) : W / Math.round(W / 124 / view.k); ch = (tall ? 46 : 52) * view.k; R = tall ? Math.min(W * 0.17, H * 0.085) : Math.min(H * 0.125, W * 0.075); Z = tall ? 2.9 : 3.1; nh = tall ? Math.min(H * 0.235, W * 0.52) : H * 0.36
     const s = tall ? Math.min(W * 0.00184, H * 0.00086) : Math.min(H * 0.00128, W * 0.00072); D = tall ? { s, x: W * 0.655 - 392 * s, y: H * 0.775 - 435 * s } : { s, x: W * 0.8 - 420 * s, y: H * 0.545 - 435 * s }; D.ox = D.oy = 0
     const rects = [ask, form, ver, tip].map(e => { const b = e.getBoundingClientRect(); return e === ver ? [b.left - 10, b.top - 8, b.left + (tall ? W : Math.min(W * 0.33, 520)), b.top + (tall ? 88 : H * 0.36)] : [b.left - 10, b.top - 8, b.right + 10, b.bottom + 8] })
     let map = null; try { const c = document.createElement('canvas'); c.width = 113; c.height = 123; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(dog, 0, 0, 113, 123); map = x.getImageData(0, 0, 113, 123).data } catch {}
@@ -44,7 +44,11 @@ function build (pin, scene) {
     rest = tall ? [W * 0.235, H * 0.47] : [D.x + 30 * D.s - R * 0.9, H * 0.62]
     let k = 0; const give = c => { const e = LIST[k++ % LIST.length]; c.n = e[0]; c.note = e[1] }
     const d = c => Math.hypot((c.x - rest[0]), (c.y - rest[1]) * 0.8); const free = cells.filter(c => c.free).sort((a, b) => d(a) - d(b)); const st = pt(...CROWN); const boxes = [[st[0] - nh * 0.34, st[1] - nh * 0.6, st[0] + nh * 0.2, st[1] + nh * 0.2], ...rects.slice(0, 3)]
-    const clear = c => c.x > R * 0.7 && c.y < H - R * 0.6 && !boxes.some(b => Math.hypot(c.x - clamp(c.x, b[0], b[2]), c.y - clamp(c.y, b[1], b[3])) < R * 0.78); near = free.filter(clear).slice(0, tall ? 5 : 11); if (near.length < 3) near = free.slice(0, 5); free.forEach(give); cells.filter(c => !c.free).forEach(give); near.sort((a, b) => d(a) - d(b))
+    // where the glass may rest: off the words, off his face, all of it on the page
+    const gap = (c, b) => Math.hypot(c.x - clamp(c.x, b[0], b[2]), c.y - clamp(c.y, b[1], b[3])); const over = (v, m = 1.02) => Math.max(0, R * m - v) * 3; const edge = v => over(v, 1.12) * 2
+    const furry = c => { for (let i = 0; i < 10; i++) if (under(c.x + Math.cos(i * 0.628) * R / Z, c.y + Math.sin(i * 0.628) * R / Z)) return true; return false }
+    const cost = c => boxes.reduce((n, b) => n + over(gap(c, b)), edge(c.x) + edge(W - c.x) + edge(view.sh - c.y) + edge(c.y - 58 * view.k) + (furry(c) ? R : 0) + d(c) * 0.12)
+    const best = free.map(c => [cost(c), c]).sort((a, b) => a[0] - b[0]); near = best.filter(q => q[0] < best[0][0] + R * 0.8).slice(0, tall ? 5 : 11).map(q => q[1]); free.forEach(give); cells.filter(c => !c.free).forEach(give); near.sort((a, b) => d(a) - d(b))
     cells.forEach(c => { if (c.n) fitText(c) }); slot = near[0] || cells[0]; slot.old = [slot.n, slot.note]; if (seen) { slot.n = seen.n; slot.note = seen.note; fitText(slot) }
     if (!lens.on) { lens.x = rest[0]; lens.y = rest[1] } ledger()
   }
@@ -80,7 +84,7 @@ function build (pin, scene) {
     const W = view.w; const H = view.h; const tall = view.tall; state.u = u
     // the flash of the camera before it
     if (r < 0.5) { page.style.visibility = 'hidden'; bloom.c.style.display = ''; const g = bloom.clear(); const k = r / 0.5; const at = from && from.lens ? from.lens : [0.5, 0.7]; const x = at[0] * W; const y = at[1] * H; const rr = Math.max(2, Math.pow(k, 2.2) * Math.hypot(W, H) * 2.1); const s = g.createRadialGradient(x, y, 0, x, y, rr); s.addColorStop(0, '#fff'); s.addColorStop(0.5, '#fff'); s.addColorStop(0.68, 'rgba(255,246,226,.8)'); s.addColorStop(1, 'rgba(255,214,150,0)'); g.globalAlpha = clamp(k * 5); g.fillStyle = s; g.fillRect(0, 0, W, H); return }
-    page.style.visibility = 'visible'; bloom.c.style.display = 'none'
+    page.style.visibility = 'inherit'; bloom.c.style.display = 'none'
     // through the glasses
     const z = seg(u, scene.len, scene.len + 1); const g = L.clear(); const e = out(seg(u, 0.52, 1.08)); D.ox = (1 - e) * W * 0.3; D.oy = (1 - e) * H * 0.75
     const lean = mood !== 'open' && t - moodT < 2.8 ? (mood === 'happy' ? -3.4 : 2.4) * Math.sin(seg(t - moodT, 0, 2.8) * Math.PI) : 0; rot = ((1 - e) * 16 + Math.sin(t * 0.7) * 0.7 + lean) * RAD
@@ -118,4 +122,4 @@ function build (pin, scene) {
   }
   return { size, update }
 }
-export default { id: 'who', name: 'who are you', color: '#ff5d8f', bar: '#17100e', span: 2.4, stop: 1.6, build }
+export default { id: 'who', name: 'who are you', color: '#ff5d8f', bar: '#ffffff', span: 2.4, stop: 1.6, build }

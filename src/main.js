@@ -7,7 +7,7 @@ import './style.css'
 import { add, start, seek, state, scenes, prepareScene, goto, warm, quality } from './engine.js'
 import { lights, untangle, sheet } from './lights.js'
 import { playing } from './audio.js'
-import { $, img } from './lib.js'
+import { $, img, fit } from './lib.js'
 import * as Itsy from './itsy.js'
 import { read } from './gift.js'
 import { openGift } from './open.js'
@@ -31,6 +31,7 @@ import end from './scenes/end.js'
 ;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together, dawn, wall, take, end].forEach(add)
 
 async function boot () {
+  fit(document.documentElement.clientWidth, innerHeight)
   const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
   await sheet.load(); const box = untangle($('#loader'))
   const jobs = [...fonts.map(f => document.fonts.load(f).catch(() => 0)), Itsy.load(), ...[...document.querySelectorAll('#hero img')].map(i => i.decode().catch(() => 0)), ...['fogfir.webp', 'red.webp'].map(n => img(n).load())]; let n = 0

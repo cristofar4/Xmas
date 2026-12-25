@@ -13,7 +13,7 @@ function build (pin) {
   const size = () => {
     const W = view.w; const H = view.sh; const tall = view.tall; m.font = '800 100px "Parkinsans Variable"'; m.letterSpacing = '-4px'; const M = s => m.measureText(s).width / 100; const xh = m.measureText('x').actualBoundingBoxAscent / 100; const cap = m.measureText('M').actualBoundingBoxAscent / 100
     const box = tall ? cover(2400, 1602, 0.574, 0.42, 1.04, W, view.h) : cover(2400, 1602, 0, 0.42, 1.2, W, view.h); photos.forEach(p => place(p, box))
-    fs = Math.min(W * (tall ? 0.89 : 0.62) / M('Chrıstmas'), H * (tall ? 0.15 : 0.285)); h.style.fontSize = fs + 'px'; const x0 = tall ? W * 0.05 : W * 0.055; const b1 = tall ? H * 0.32 : H * 0.385; const b2 = b1 + fs * (tall ? 1.16 : 1.04)
+    fs = Math.min(W * (tall ? 0.89 : 0.62) / M('Chrıstmas'), H * (tall ? 0.15 : H < 500 ? 0.245 : 0.285)); h.style.fontSize = fs + 'px'; const x0 = tall ? W * 0.05 : W * 0.055; const b1 = tall ? H * 0.32 : H * 0.385; const b2 = b1 + fs * (tall ? 1.16 : 1.04)
     const put = (e, x, y) => { e.style.transform = 'none'; const q = e.lastElementChild.getBoundingClientRect().bottom - e.getBoundingClientRect().top; e.style.transform = `translate(${x}px,${y - q}px)` }; cam.style.transform = 'none'; pin.style.clipPath = 'none'; put(a, x0, b1); put(b, x0, b2)
     const iw = M('ı') * fs; dot = { x: x0 + (M('Chr') + M('ı') / 2) * fs - fs * 0.018, r: fs * 0.125, y: b2 - fs * xh - fs * 0.15, top: b1 - fs * xh * 0.02 }; void dotEl; void iw; void cap
     const sh = tall ? Math.min(W * 0.47, H * 0.25) : Math.min(fs * 1.42, H * 0.34); seat = { x: x0 + (tall ? M('Chrıst') + 0.2 : M('Chrıstm') + 0.18) * fs, y: b2 - fs * xh, h: sh }
@@ -34,8 +34,8 @@ function build (pin) {
     Itsy.draw(g, { x: dot.x + sw * dot.r, y: dot.y, r: dot.r, t: t * 0 + 1.2, eyes: peek, look: [Math.sin(t * 0.8), -0.2], tilt: sw, thread: [dot.x, dot.top, 0], silk: 'rgba(60,30,16,.75)' })
     const typing = Math.max(0, Math.sin(t * 13)) * 1.6 * (Math.sin(t * 0.7) > -0.2 ? 1 : 0); const look = seg(peek, 0.3, 1); const p = Norm.mix({ ...P.lounge, hat: 1, hatSway: Math.sin(t * 1.3) * 1.2 }, { ...P.lounge, headA: 8, eyes: 'open', hat: 1, brow: 0.4 }, look)
     Norm.draw(g, { ...p, hat: 1, aN: [p.aN[0], p.aN[1] + typing], lN: [p.lN[0], p.lN[1], p.lN[2] + Math.sin(t * 2.1) * 7] }, { x: seat.x + seat.h * 0.12, y: seat.y - seat.h * 0.045, h: seat.h, stand: false, time: t, screen: 'rgba(190,225,255,.9)', red: '#d3141f', furLine: '#d9c7ae' })
-    const k = seg(u, 0.96, 1.1); kept.style.opacity = k; kept.style.transform = `rotate(-5deg) scale(${0.8 + 0.2 * back(k)})`; foot.style.opacity = seg(u, 0.9, 1.05); foot.style.visibility = u > 0.9 ? 'visible' : 'hidden'; void out; void dt
+    const k = seg(u, 0.96, 1.1); kept.style.opacity = k; kept.style.transform = `rotate(-5deg) scale(${0.8 + 0.2 * back(k)})`; foot.style.opacity = seg(u, 0.9, 1.05); foot.style.visibility = u > 0.9 ? 'inherit' : 'hidden'; void out; void dt
   }
   return { size, update }
 }
-export default { id: 'fin', name: 'the end', color: '#ffd88a', bar: '#231711', span: 1.15, stop: 1.1, build }
+export default { id: 'fin', name: 'the end', color: '#ffd88a', bar: '#4b3222', span: 1.15, stop: 1.1, build }

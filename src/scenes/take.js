@@ -28,11 +28,11 @@ function build (pin) {
   const clock = () => { const n = new Date(); const d = n.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); const h = n.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }); pin.querySelectorAll('.lock small').forEach(e => { e.textContent = d }); pin.querySelectorAll('.lock b').forEach(e => { e.textContent = h }) }
   const size = () => {
     const W = view.w; const H = view.sh; const tall = view.tall
-    if (tall) { const h = Math.min(H * 0.475, W * 1.08); const pw = h * 0.462; Object.assign(phone, { w: pw, h, x: W * 0.085, y: H * 0.2, r: pw * 0.14 }); const th = h * 0.6; Object.assign(tablet, { w: th * 4 / 3, h: th, x: W * 0.085 + pw * 0.62, y: H * 0.2 + h * 0.2, r: th * 0.06 }) } else {
+    const s = own(); mine.textContent = tall ? 'Save for this phone' : 'Save for this screen'; mine.title = `${s[0]} × ${s[1]}`; $('i', line).textContent = `${s[0]} × ${s[1]}`; pin.classList.toggle('self', tall)
+    if (tall) { const y = Math.max(H * 0.18, line.offsetTop + line.offsetHeight + 14 * view.k); const h = Math.min(H * 0.5, W * 1.12, name.offsetTop - 14 * view.k - y); const pw = h * 0.462; Object.assign(phone, { w: pw, h, x: W * 0.085, y, r: pw * 0.14 }); const th = h * 0.6; Object.assign(tablet, { w: th * 4 / 3, h: th, x: W * 0.085 + pw * 0.62, y: y + h * 0.2, r: th * 0.06 }) } else {
       const g = W * 0.018; let h = Math.min(H * 0.665, W * 0.4); const all = h * 0.462 + g + h * 4 / 3; const room = W * 0.655; if (all > room) h *= room / all; const pw = h * 0.462; const tw = h * 4 / 3; const x = W - W * 0.044 - tw - g - pw; const y = (H - h) * 0.46; Object.assign(phone, { w: pw, h, x, y, r: pw * 0.13 }); Object.assign(tablet, { w: tw, h, x: x + pw + g, y, r: h * 0.05 })
     }
     for (const [d, q, c] of [[D.p, phone, cv.p], [D.t, tablet, cv.t]]) { d.style.cssText += `;left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px;border-radius:${q.r}px;--u:${(q.w / 100).toFixed(3)}px`; const k = Math.min(2, view.dpr); c.width = Math.round(q.w * k); c.height = Math.round(q.h * k) } frame = -1
-    const s = own(); mine.textContent = view.tall ? 'Save for this phone' : 'Save for this screen'; mine.title = `${s[0]} × ${s[1]}`; $('i', line).textContent = `${s[0]} × ${s[1]}`; pin.classList.toggle('self', view.tall)
   }
   set(0)
   function update (u, t, dt, r) {
@@ -40,10 +40,10 @@ function build (pin) {
     bg.style.clipPath = r >= 1 ? 'none' : `path(evenodd,"M0 0H${view.w + 2}V${H + 2}H0Z${round(hole(seg(r, 0.04, 0.9)))}")`
     const f = Math.floor(t * 8); if (f !== frame && u > 0.5) { frame = f; if (f % 40 === 0 || since === 0) clock(); since = since || t; for (const c of [cv.p, cv.t]) { const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); PAPERS[on].draw(g, c.width, c.height, t, false) } }
     // the screen goes dark, and wakes up as a phone
-    const off = r >= 1 ? 0 : Math.min(seg(r, 0.8, 0.88), 1 - seg(r, 0.9, 0.99)); D.p.style.setProperty('--off', off.toFixed(3)); D.p.style.visibility = r > 0.8 ? 'visible' : 'hidden'; D.p.classList.toggle('woke', r > 0.89); const ti = back(seg(u, 0.78, 1.16), 1.15); D.t.style.visibility = u > 0.78 ? 'visible' : 'hidden'; D.t.style.transform = tall ? `translate3d(${(1 - ti) * view.w * 0.7}px,0,0) rotate(${3 - (1 - ti) * 8}deg)` : `translate3d(${(1 - ti) * view.w * 0.6 + mx * 8}px,0,0)`
-    rise(w, seg(u, 0.72, 1.1)); for (const [e, a] of [[line, 1.0], [pick, 1.1], [go, 1.16], [name, 1.08]]) { const k = seg(u, a, a + 0.22); e.style.opacity = k; e.style.visibility = k > 0 ? 'visible' : 'hidden' }
+    const off = r >= 1 ? 0 : Math.min(seg(r, 0.8, 0.88), 1 - seg(r, 0.9, 0.99)); D.p.style.setProperty('--off', off.toFixed(3)); D.p.style.visibility = r > 0.8 ? 'inherit' : 'hidden'; D.p.classList.toggle('woke', r > 0.89); const ti = back(seg(u, 0.78, 1.16), 1.15); D.t.style.visibility = u > 0.78 ? 'inherit' : 'hidden'; D.t.style.transform = tall ? `translate3d(${(1 - ti) * view.w * 0.7}px,0,0) rotate(${3 - (1 - ti) * 8}deg)` : `translate3d(${(1 - ti) * view.w * 0.6 + mx * 8}px,0,0)`
+    rise(w, seg(u, 0.72, 1.1)); for (const [e, a] of [[line, 1.0], [pick, 1.1], [go, 1.16], [name, 1.08]]) { const k = seg(u, a, a + 0.22); e.style.opacity = k; e.style.visibility = k > 0 ? 'inherit' : 'hidden' }
     D.p.classList.toggle('ping', u > 1.25); void clamp; void out; void dt
   }
   clock(); return { size, update }
 }
-export default { id: 'take', name: 'take him home', color: '#cfc2b0', bar: '#e6ddd0', span: 2.2, stop: 1.6, build }
+export default { id: 'take', name: 'take him home', color: '#cfc2b0', bar: '#ebe4d9', span: 2.2, stop: 1.6, build }

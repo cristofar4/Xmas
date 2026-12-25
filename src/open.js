@@ -31,7 +31,7 @@ export function openGift (w) {
     // he was in there the whole time
     const o2 = { x: b.left + s / 2, y: rim + nh * 0.52 + (1 - up) * nh * 0.9, h: nh, time: t, suit: 1, line: '#fff', furLine: '#d9c7ae', red: '#c3121d', skin: '#f6e6d6', hatSway: 0 }
     g.save(); g.beginPath(); g.rect(0, 0, view.w, rim); g.clip(); Norm.draw(g, arms, o2); g.restore()
-    const hand = Norm.at(arms, 'hN', o2); const f = clamp((t - t0 - 0.3) / 0.8); letter.style.visibility = f > 0 ? 'visible' : 'hidden'; letter.style.transform = `translate3d(0,${(hand[1] + nh * 0.03 - letter.offsetTop - letter.offsetHeight).toFixed(1)}px,0) rotate(${(Math.sin(t * 1.3) * 0.7).toFixed(2)}deg) scale(${lerp(0.3, 1, out(f)).toFixed(3)})`; letter.style.opacity = f
+    const hand = Norm.at(arms, 'hN', o2); const f = clamp((t - t0 - 0.3) / 0.8); letter.style.visibility = f > 0 ? 'inherit' : 'hidden'; letter.style.transform = `translate3d(0,${(hand[1] + nh * 0.03 - letter.offsetTop - letter.offsetHeight).toFixed(1)}px,0) rotate(${(Math.sin(t * 1.3) * 0.7).toFixed(2)}deg) scale(${lerp(0.3, 1, out(f)).toFixed(3)})`; letter.style.opacity = f
     const q = (t - t0 - 0.12); if (q > 0 && q < 5) for (const k of bits) { const x = b.left + s / 2 + Math.cos(k.a) * k.v * s * 2.3 * out(clamp(q / 1.5)); const y = b.top + s * 0.3 + Math.sin(k.a) * k.v * s * 2.2 * out(clamp(q / 1.1)) + q * q * s * 0.32; const z = k.s * s * 0.13; g.save(); g.globalAlpha = clamp((5 - q) / 1.2); g.translate(x + Math.sin(q * 2 + k.r) * 14, y); g.rotate(k.r + k.w * q * 0.5); g.scale(1, Math.cos(q * 5 + k.r)); if (tex.ok) g.drawImage(tex, k.u * 480, k.q * 480, 130, 130, -z / 2, -z / 2, z, z * 0.8); g.restore() }
     if (t - t0 > 1.5) el.classList.add('opened')
   }

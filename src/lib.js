@@ -14,7 +14,13 @@ export const $ = (s, el = document) => el.querySelector(s)
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 export const rand = seed => { const s = Math.sin(seed * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s) }
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-export const view = { w: 1, h: 1, sh: 1, tall: false, dpr: 1 }
+export const view = { w: 1, h: 1, sh: 1, tall: false, dpr: 1, k: 1 }
+/* one number makes everything elastic: 1 on a laptop and on a normal phone, more on a big monitor, less on a tiny screen */
+export function fit (w, h, sh = h) {
+  const tall = h > w * 1.05; const e = document.documentElement; const c = e.classList; view.w = w; view.h = h; view.sh = sh; view.tall = tall
+  view.k = tall ? clamp(Math.min(w / 400, sh / 790), 0.88, 1.5) : clamp(Math.min(w / 1440, h / 810), h < 500 ? 0.8 : 0.9, 1.9); e.style.fontSize = (16 * view.k).toFixed(3) + 'px'
+  c.toggle('tall', tall); c.toggle('short', tall && w < 600 && sh < w * 1.9); c.toggle('pad', tall && w >= 600); c.toggle('low', !tall && sh < 500); c.toggle('squat', !tall && w < h * 1.5)
+}
 export const mouse = { x: 0.5, y: 0.5, sx: 0.5, sy: 0.5, seen: false }
 
 /* images: only fetched when a scene is close */

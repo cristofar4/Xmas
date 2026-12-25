@@ -19,12 +19,12 @@ function build (pin) {
     const pose = side ? { ...P.stand, headA: 16 + idle, lookY: 0.6, lookX: 0.4, mouth: 'smile', brow: 0.5, aN: [-6, 10], aF: [12, 26] } : { ...P.back, headA: idle, aF: [-17 - idle, -9], aN: [17 + idle, 9] }
     Norm.draw(g, pose, { x: 0, y: 0, h, time: t, suit: 1, red: '#c50f1a', skin: 'rgba(96,2,12,.55)' }); g.restore()
     // the sentence stands on both sides of him
-    ;[[a, wa, -1], [b, wb, 1]].forEach(([el, w, d], i) => { rise(w, seg(u, 0.86 + i * 0.1, 1.16 + i * 0.1)); const o = 1 - seg(u, 1.5, 1.68); el.style.opacity = o; el.style.visibility = o > 0 && u > 0.8 ? 'visible' : 'hidden' })
-    const k = seg(u, 1.45, 1.75); const hop = back(out(k), 1.4); dog.style.visibility = k > 0 ? 'visible' : 'hidden'
+    ;[[a, wa, -1], [b, wb, 1]].forEach(([el, w, d], i) => { rise(w, seg(u, 0.86 + i * 0.1, 1.16 + i * 0.1)); const o = 1 - seg(u, 1.5, 1.68); el.style.opacity = o; el.style.visibility = o > 0 && u > 0.8 ? 'inherit' : 'hidden' })
+    const k = seg(u, 1.45, 1.75); const hop = back(out(k), 1.4); dog.style.visibility = k > 0 ? 'inherit' : 'hidden'
     const dh = h * (tall ? 0.5 : 0.52); dog.style.height = dh + 'px'; dog.style.transform = `translate3d(${x + h * (tall ? 0.2 : 0.24)}px,${y - dh * 0.965 + (1 - hop) * dh * 1.5}px,0) rotate(${Math.sin(t * 2.2) * 1.4}deg)`
-    line.style.opacity = 1; line.style.visibility = u > 1.6 ? 'visible' : 'hidden'; rise(wl, seg(u, 1.66, 2.02))
+    line.style.opacity = 1; line.style.visibility = u > 1.6 ? 'inherit' : 'hidden'; rise(wl, seg(u, 1.66, 2.02))
   }
   return { size, update }
 }
 const reveal = (s, r) => { const R = Math.hypot(view.w, view.h) * 0.52; s.pin.style.clipPath = r >= 0.72 ? 'none' : `circle(${(Math.pow(seg(r, 0.18, 0.7), 2.2) * R).toFixed(1)}px at 50% 50%)` }
-export default { id: 'suits', leaves: [1.3, 2.3], name: 'suits him', color: '#ff2d2d', bar: '#120908', span: 2.35, stop: 1.3, reveal, build }
+export default { id: 'suits', leaves: [1.3, 2.3], name: 'suits him', color: '#ff2d2d', bar: '#ed2b24', span: 2.35, stop: 1.3, reveal, build }

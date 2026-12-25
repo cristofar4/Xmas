@@ -28,7 +28,7 @@ function build (pin, scene) {
   const flake = Array.from({ length: 80 }, (_, i) => [rand(i + 2), rand(i + 52), 0.6 + rand(i + 9) * 2, 0.03 + rand(i + 31) * 0.05, rand(i + 71) * 6])
   function update (u, t, dt, r) {
     const W = view.w; const H = view.h; const tall = view.tall; const g = L.clear(); const mx = (mouse.sx - 0.5) * -10
-    shutter(iris, r, scene.lens); inner.style.visibility = r > 0.47 ? 'visible' : 'hidden'; if (r <= 0.47) return
+    shutter(iris, r, scene.lens); inner.style.visibility = r > 0.47 ? 'inherit' : 'hidden'; if (r <= 0.47) return
     g.fillStyle = '#06080b'; g.fillRect(0, 0, W, H); const z = 1 + (1 - out(seg(u, 0.47, 1.25))) * 0.12; const l = map(0.496, 0.7); g.save(); g.translate(l[0], l[1]); g.scale(z, z); g.translate(-l[0] + mx, -l[1])
     if (photo.ok) g.drawImage(photo, b.x, b.y, b.w, b.h)
     if (tall) { const k = g.createLinearGradient(0, b.y - 1, 0, b.y + b.h * 0.2); k.addColorStop(0, '#06080b'); k.addColorStop(1, 'rgba(6,8,11,0)'); g.fillStyle = k; g.fillRect(-20, b.y - 2, W + 40, b.h * 0.2 + 2) }
@@ -51,8 +51,8 @@ function build (pin, scene) {
       const p = { ...P.sit, headA: Math.sin(t * 0.8) * 5 - 2, lookX: Math.sin(t * 0.5) * 0.5, lF: [84, 8 + Math.sin(k) * 14, 4], lN: [80, -2 + Math.sin(k + 1.5) * 14, 0], aN: [-24, -4], aF: [34, 74], ...look }
       g.save(); g.globalAlpha = clamp(pop); g.translate(seat[0], seat[1]); g.scale(1, clamp(pop, 0, 1.2)); Norm.draw(g, p, { x: 0, y: nh * 0.036, h: nh, face: -1, stand: false, suit: 1, time: t, line: '#fff', furLine: '#cdb9a0', red: '#c4121d', skin: 'rgba(14,18,26,.92)', weight: 0.9 }); g.restore()
     }
-    const hang = tall ? [W * 0.86, H * 0.0] : map(0.2, 0.668); const drop = (tall ? H * 0.3 : H * 0.12) * out(seg(u, 1.05, 1.6)); const sw = Math.sin(t * 1.1) * 0.16; const ir = Math.min(W, H) * (tall ? 0.048 : 0.034); const ip = [hang[0] + Math.sin(sw) * drop, hang[1] + Math.cos(sw) * drop]
-    if (drop > 2) { Itsy.silk(g, hang[0], hang[1], ip[0], ip[1] - ir, t, 0, 'rgba(255,255,255,.7)', 1.2); Itsy.draw(g, { x: ip[0], y: ip[1], r: ir, t, legs: 1, eyes: 1, look: [tall ? -0.7 : 0.7, 0.2], wing: 0, tilt: sw }) }
+    const hang = [W * (tall ? 0.86 : 0.655), 0]; const drop = H * 0.3 * out(seg(u, 1.05, 1.6)); const sw = Math.sin(t * 1.1) * (tall ? 0.16 : 0.07); const ir = Math.min(W, H) * (tall ? 0.048 : 0.038); const ip = [hang[0] + Math.sin(sw) * drop, hang[1] + Math.cos(sw) * drop]
+    if (drop > 2) { Itsy.silk(g, hang[0], hang[1], ip[0], ip[1] - ir, t, 0, 'rgba(255,255,255,.7)', 1.2); Itsy.draw(g, { x: ip[0], y: ip[1], r: ir, t, legs: 1, eyes: 1, look: [-0.7, 0.2], wing: 0, tilt: sw }) }
     g.restore(); g.fillStyle = '#eaf3ff'; for (const f of flake) { const y = ((f[1] + t * f[3]) % 1.05) * H; const x = ((f[0] + Math.sin(t * 0.4 + f[4]) * 0.02 + 1) % 1) * W; g.globalAlpha = 0.5; g.beginPath(); g.arc(x, y, f[2], 0, TAU); g.fill() } g.globalAlpha = 1
     script.style.clipPath = `inset(-30% ${(1 - io(seg(u, 0.95, 1.2))) * 101}% -30% -3%)`; rise(wh, seg(u, 1.05, 1.4)); sub.style.opacity = seg(u, 1.25, 1.45); const c = seg(u, 1.2, 1.5); ctl.style.opacity = c; ctl.style.transform = `translate3d(0,${(1 - out(c)) * 30}px,0)`
   }
@@ -67,4 +67,4 @@ function shutter (L, r, at) {
   for (let i = 0; i < n; i++) { const p = v[i]; const a = i / n * TAU + spin; const q = a + Math.PI / 2 + Math.PI / n + 0.32; const far = [p[0] + Math.cos(q) * max * 1.5, p[1] + Math.sin(q) * max * 1.5]; const o = [Math.cos(q - Math.PI / 2), Math.sin(q - Math.PI / 2)]; const s = g.createLinearGradient(p[0], p[1], p[0] + o[0] * 90, p[1] + o[1] * 90); s.addColorStop(0, 'rgba(120,130,150,.42)'); s.addColorStop(0.04, 'rgba(60,66,80,.32)'); s.addColorStop(1, 'rgba(10,11,14,0)'); g.fillStyle = s; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(far[0], far[1]); g.lineTo(far[0] + o[0] * 90, far[1] + o[1] * 90); g.lineTo(p[0] + o[0] * 90, p[1] + o[1] * 90); g.fill() }
   g.restore()
 }
-export default { id: 'cheese', name: 'say freeze', color: '#7fc4ff', bar: '#0d1722', span: 2.4, stop: 1.6, build }
+export default { id: 'cheese', name: 'say freeze', color: '#7fc4ff', bar: '#06080b', span: 2.4, stop: 1.6, build }
