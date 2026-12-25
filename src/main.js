@@ -17,8 +17,12 @@ import fog from './scenes/fog.js'
 import roof from './scenes/roof.js'
 import pull from './scenes/pull.js'
 import wrap from './scenes/wrap.js'
+import cheese from './scenes/cheese.js'
+import who from './scenes/who.js'
+import race from './scenes/race.js'
+import together from './scenes/together.js'
 
-;[hero, drop, bite, suits, fog, roof, pull, wrap].forEach(add)
+;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together].forEach(add)
 
 async function boot () {
   const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
