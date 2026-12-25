@@ -1,0 +1,35 @@
+<!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}</style></head><body><canvas id="c"></canvas><script type="module">
+import * as Norm from '/src/norm.js'
+import * as Itsy from '/src/itsy.js'
+const c = document.getElementById('c'); const g = c.getContext('2d'); const k = devicePixelRatio; c.width = 1920 * k; c.height = 1080 * k; const P = Norm.POSES; Itsy.body.load(); Itsy.feathers.load()
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)); const seg = (v, a, b) => clamp((v - a) / (b - a)); const out = x => 1 - (1 - x) ** 3; const io = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2; const lerp = (a, b, t) => a + (b - a) * t; const back = (x, s = 1.7) => 1 + (s + 1) * (x - 1) ** 3 + s * (x - 1) ** 2
+const SEAT = { x: 965.07 + 447.2 * .175, y: 441.1 - 447.2 * .045, h: 447.2 }; const DOT = { x: 476.27, y: 374.69, r: 59.31 }
+const lounge = (t, p = P.lounge, o = {}) => { const typing = Math.max(0, Math.sin(t * 13)) * 1.6 * (Math.sin(t * .7) > -.2 ? 1 : 0) * (o.still ? 0 : 1); Norm.draw(g, { ...p, aN: [p.aN[0], p.aN[1] + typing], lN: [p.lN[0], p.lN[1], p.lN[2] + Math.sin(t * 2.1) * 7] }, { x: SEAT.x, y: SEAT.y, h: SEAT.h, stand: false, time: t, screen: 'rgba(190,225,255,.9)', red: '#d3141f', furLine: '#d9c7ae', ...o.draw }) }
+const bauble = (t, o = {}) => Itsy.draw(g, { x: DOT.x + Math.sin(t * .9) * DOT.r * .03, y: DOT.y, r: DOT.r, t, legs: 0, eyes: 0, look: [.6, .45], tilt: Math.sin(t * .9) * .02, thread: [DOT.x, -10, 0], ...o })
+const LOOKS = [
+  { p: { ...P.hero, headA: -3 }, h: 1180, y: 1190 }, { p: { ...P.back }, h: 1180, y: 1190 }, { p: { ...P.cross, eyes: 'open' }, h: 1420, y: 1490 },
+  { p: { ...P.wave, mouth: 'grin' }, h: 1180, y: 1190 }, { p: { ...P.run1, eyes: 'open', mouth: 'grin', brow: .6 }, h: 1040, y: 1030, x: 40 }, { p: { ...P.cheer }, h: 980, y: 1060 }]
+const ACTS = {
+  // bar 3: he is on the e, the bauble is the dot. t runs into the first frame of the website
+  seat: f => { const t = 12 + (f - 30) / 30; bauble(t); lounge(t) },
+  // the end card, and the last three notes
+  end: f => {
+    const t = 20 + f / 30; const eyes = seg(f, 121, 124); const blink = f > 126 && f < 129 ? 0 : 1; const legs = seg(f, 135, 138); const jump = seg(f, 136.5, 140); const e = jump ** 2.2; const look = f < 130 ? [0, .1] : [lerp(0, .95, io(seg(f, 130, 133))), .4].map((v, i) => jump > 0 ? [0, 0][i] : v)
+    const notice = seg(f, 133, 137); const p = Norm.mix({ ...P.lounge, hat: 1, hatSway: Math.sin(t * 1.3) * 1.2 }, { ...P.loungeLook, hat: 1 }, io(notice)); lounge(t, { ...p, hat: 1 }, { still: f > 118 })
+    bauble(t, { eyes: eyes * blink, legs, look, x: lerp(DOT.x, 930, e), y: lerp(DOT.y, 560, e), r: DOT.r * (1 + 17 * e), thread: jump > 0 ? null : [DOT.x, -10, 0], wing: jump > 0 ? 1 : 0, flap: Math.sin(f * 2) })
+  },
+  look: f => { const L = LOOKS[Math.min(5, Math.floor(f / 5))]; const q = (f % 5) / 5; const t = 3 + f / 30; Norm.draw(g, { ...L.p, hatSway: (1 - q) * 14 }, { x: 960 + (L.x || 0), y: L.y, h: L.h * (1 + .02 * q), suit: 1, time: t, red: '#d3141f', line: '#fff', skin: '#f6eadf', furLine: '#cbb9a4', weight: .7, amp: .2 }) },
+  // two bars, six crotchets: left, right, jump
+  kick: f => {
+    const n = 5; const gap = 262; const h = 520; const beat = f / 10; const b = Math.floor(beat) % 3; const q = beat % 1; const up = Math.sin(Math.min(1, q * 1.25) * Math.PI); const t = f / 30
+    const order = [0, 4, 1, 3, 2]; for (const i of order) {
+      const lag = (i - 2) * .02; const w = Math.max(0, Math.sin(clamp(q * 1.2 - lag) * Math.PI)); const x = 960 + (i - 2) * gap; let p = { ...P.front, aF: [-100, -92], aN: [100, 92], hF: 'fist', hN: 'fist', mouth: 'grin', brow: .7, headA: Math.sin(beat * Math.PI) * 6, hatSway: Math.sin(beat * Math.PI) * 14, breathe: 0 }; let y = 765
+      if (b === 0) { p.lF = [lerp(-3, -78, w), lerp(-2, -84, w), 0]; p.lean = w * 5; y -= w * 16 } else if (b === 1) { p.lN = [lerp(3, 78, w), lerp(2, 84, w), 0]; p.lean = -w * 5; y -= w * 16 } else { p.lF = [lerp(-3, -30, w), lerp(-2, 34, w), 0]; p.lN = [lerp(3, 30, w), lerp(2, -34, w), 0]; y -= w * 92 }
+      const wide = i === 0 ? { aF: b === 2 ? [lerp(-100, -150, w), lerp(-92, -170, w)] : [-128, -160], hF: 'open' } : i === 4 ? { aN: b === 2 ? [lerp(100, 150, w), lerp(92, 170, w)] : [128, 160], hN: 'open' } : {}
+      window.__feet = (window.__feet || []); Norm.draw(g, { ...p, ...wide }, { x, y, h, suit: 1, time: t + i * .3, red: '#d3141f', line: '#fff', skin: '#fdeee0', feat: '#3a141a', furLine: '#cbb9a4', weight: .8, amp: .25, stand: false === true })
+    } void up
+  }
+}
+window.stage = ({ f, name }) => { g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 1920, 1080); ACTS[name](f) }
+const wait = () => Itsy.body.ok && Itsy.feathers.ok ? document.documentElement.classList.add('ready') : setTimeout(wait, 50); wait()
+</script></body></html>

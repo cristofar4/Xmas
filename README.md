@@ -20,6 +20,10 @@ It is a plain static site. On Vercel, import the repository and press Deploy: th
 SITE_URL=https://your-address.com npm run build
 ```
 
+## The film
+
+[`film/bitten-launch-film.mp4`](film/bitten-launch-film.mp4) is a 60 second launch film, 1080p, with its own music, ready to post. How it was made, and how to make it again, is in [`film/`](film/).
+
 ## What works
 
 | Scene | Do this |
@@ -56,7 +60,7 @@ People who ask their device for less motion get a picture book instead: scrollin
 | `src/gift.js` | Turns a wrapped present into a link and back |
 | `src/credits.js` | The names in the credits window |
 
-No animation library, no 3D library. About 70 KB of code, 0.9 MB before the story starts.
+No animation library, no 3D library. About 75 KB of code, 0.9 MB before the story starts.
 
 ## The photographs
 
