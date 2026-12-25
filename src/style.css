@@ -12,6 +12,8 @@ a{color:inherit}
 
 /* the stage */
 .scene{position:relative;pointer-events:none}
+/* the story handles the finger itself (engine.js). Two fingers still zoom */
+@media (pointer:coarse) and (prefers-reduced-motion:no-preference){body{touch-action:pinch-zoom}}
 .pin{position:fixed;left:0;top:calc(var(--lift,0px)*-1);transition:top .22s ease-out;width:100%;height:var(--H);overflow:hidden;visibility:hidden;pointer-events:auto;contain:strict;background:var(--bg,transparent)}
 .pin.on{visibility:visible}
 .safe{position:absolute;left:0;top:0;width:100%;height:var(--SH);pointer-events:none}
@@ -42,9 +44,14 @@ a{color:inherit}
 #hero h1 b{display:inline-block;width:0;height:0;vertical-align:baseline}
 #hero .front img{left:50%;width:50%}
 #hero .sub{position:absolute;font-size:clamp(1.1875rem,1.9vw,1.875rem);line-height:1.16;font-weight:500;letter-spacing:-.025em}
-#hero .scroll{position:absolute;right:var(--gut);bottom:clamp(1.25rem,4.6vh,3rem);text-align:right}
+#hero .scroll{position:absolute;right:var(--gut);bottom:clamp(1.25rem,4.6vh,3rem);text-align:right;display:grid;gap:1rem;justify-items:end}
+.thumb{display:none}
+@media (pointer:coarse){.thumb{display:inline}.wheel{display:none}}
+.roll{display:inline-flex;align-items:center;gap:.5em}
+.roll svg{width:1.05em;height:1.05em;fill:currentColor;margin-left:-.15em}
+#hero .roll{background:rgba(255,255,255,.16);color:#fff}
 #hero .say{position:absolute;font-size:clamp(1.625rem,3.3vw,3.375rem);line-height:1.06;font-weight:600;letter-spacing:-.04em;max-width:12.2em;opacity:0;text-wrap:balance}
-.tall #hero .scroll{right:auto;left:var(--gut);text-align:left}
+.tall #hero .scroll{right:auto;left:var(--gut);text-align:left;justify-items:start}
 
 /* 2 drop */
 #drop{--bg:#e9eef0;color:#fff}
@@ -121,7 +128,7 @@ a{color:inherit}
 .tall #pull .xmas{top:9.5%;left:0;right:0;text-align:center;font-size:17.4vw}
 
 /* a present in 3D */
-.gift3d{position:absolute;inset:0;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;pointer-events:auto}
+.gift3d{position:absolute;inset:0;perspective:1300px;touch-action:pinch-zoom;cursor:grab;user-select:none;-webkit-user-select:none;pointer-events:auto}
 .gift3d:active{cursor:grabbing}
 .gift3d *{pointer-events:none}
 .gift3d .spin,.gift3d .body,.gift3d .lid{position:absolute;inset:0;transform-style:preserve-3d}
@@ -317,7 +324,7 @@ html.held{overflow:hidden}
 #wall .big{position:absolute;left:var(--gut);bottom:clamp(5.75rem,17vh,9.375rem);max-width:4em;font-size:clamp(2.375rem,6.2vw,6.5rem);line-height:.96}
 #wall .line{position:absolute;left:var(--gut);bottom:clamp(1.75rem,6vh,3.625rem);max-width:13.5em;font-size:clamp(1rem,1.35vw,1.3125rem);line-height:1.34;letter-spacing:-.012em}
 #wall .hits button{position:absolute;border-radius:50%}
-#wall .mug{position:absolute;right:calc(var(--gut)*.2);bottom:clamp(.875rem,4vh,2.5rem);pointer-events:auto;cursor:grab;touch-action:pan-y;will-change:transform}
+#wall .mug{position:absolute;right:calc(var(--gut)*.2);bottom:clamp(.875rem,4vh,2.5rem);pointer-events:auto;cursor:grab;touch-action:pinch-zoom;will-change:transform}
 #wall .mug:active{cursor:grabbing}
 #wall .mug canvas{position:absolute;inset:0;width:100%;height:100%}
 #wall .mug i{position:absolute;left:17%;top:12%;width:60%;height:86%;border-radius:16% 16% 44% 44%;background:rgba(52,40,26,.42);filter:blur(24px);transform:translate(-5%,6%)}
@@ -437,7 +444,9 @@ html.held{overflow:hidden}
 #chapters li button{flex:1;text-align:left;padding-left:3rem;font-size:1.1875rem;font-weight:600;letter-spacing:-.025em;line-height:1.05;border-radius:.875rem}
 #chapters li button:focus-visible{outline-offset:-4px}
 #chapters li [aria-current]{color:#ffd98a}
-#chapters .shut{position:absolute;left:var(--gut);right:var(--gut);bottom:1.25rem;background:rgba(255,255,255,.14)}
+#chapters .foot{position:absolute;left:var(--gut);right:var(--gut);bottom:1.25rem;display:grid;grid-template-columns:auto 1fr;gap:.625rem}
+#chapters .foot .btn{background:rgba(255,255,255,.14);padding-left:1.15em;padding-right:1.15em;white-space:nowrap;justify-content:center}
+#chapters .foot .roll{background:var(--red)}
 
 #dark{position:fixed;inset:0;z-index:39;background:#0c0605;opacity:0;pointer-events:none;transition:opacity .5s}
 #dark.on{opacity:1;transition:opacity .2s}

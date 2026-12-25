@@ -1,4 +1,5 @@
 import { $, view, layer, cover, place, seg, hump, io, out, back, lerp, clamp, track, mouse, show, words, rise } from '../lib.js'
+import { roll } from '../engine.js'
 import * as Norm from '../norm.js'
 import * as Itsy from '../itsy.js'
 
@@ -9,7 +10,7 @@ function build (pin) {
   const cam = $('.cam', pin); const photos = [...pin.querySelectorAll('.photo')]; const h1 = $('h1', pin); const l1 = $('.l1', h1); const l2 = $('.l2', h1); const i = $('i', h1)
   const L = layer(pin, 'cast', 2, $('.safe', pin)); const sub = $('.sub', pin); const hint = $('.scroll', pin); const say = [$('.say.a', pin), $('.say.b', pin)]
   const lines = say.map(s => words(s.firstElementChild)); const m = document.createElement('canvas').getContext('2d')
-  let seat = { x: 0, y: 0, h: 300 }; let born = null
+  let seat = { x: 0, y: 0, h: 300 }; let born = null; $('.roll', hint).onclick = () => roll(true)
   function size () {
     const W = view.w; const H = view.sh; const tall = view.tall
     m.font = '800 100px "Parkinsans Variable"'; m.letterSpacing = '-4px'
@@ -51,4 +52,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'hero', leaves: [0, 0.95, 2.3], name: 'bitten', color: '#e0202a', bar: '#4b3222', span: 2.5, stop: 0, build }
+export default { id: 'hero', hold: 2.2, leaves: [0, 0.95, 2.3], name: 'bitten', color: '#e0202a', bar: '#4b3222', span: 2.5, stop: 0, build }

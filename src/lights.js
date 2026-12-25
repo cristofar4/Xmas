@@ -1,6 +1,6 @@
 /* The menu is a string of Christmas lights. One real bulb, sixteen chapters. */
 import { $, img, clamp, lerp, io, back, hump, rand, calm, view, mouse } from './lib.js'
-import { scenes, state, goto } from './engine.js'
+import { scenes, state, goto, roll, touch } from './engine.js'
 import { sound, music } from './audio.js'
 
 export const sheet = img('bulb.webp')
@@ -41,6 +41,7 @@ export function lights () {
   document.addEventListener('scene', e => { now = scenes.indexOf(e.detail); if (now < 0) return; dots.forEach((b, i) => i === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); all.setAttribute('aria-label', `Chapters. You are at ${scenes[now].name}.`); for (let i = 0; i <= now; i++) if (!B[i].on) { B[i].on = true; B[i].since = state.t + (now - i > 3 ? i * 0.03 : 0) } B[now].v += 2.4; if (now !== 1 && hint) { hint = false; tip.classList.remove('on') } if (now === 1 && !hinted) setTimeout(() => { if (now !== 1 || hinted) return; hinted = hint = true; say(view.tall ? 'Every light is a chapter. Tap them.' : 'Every light is a chapter.') }, 500) })
   bell.onclick = () => { hint = false; const on = sound(); bell.setAttribute('aria-pressed', on); bell.setAttribute('aria-label', on ? 'Sound is on' : 'Sound'); nav.classList.toggle('loud', on); say(on ? 'It’s a music box. Scroll to wind it up.' : 'Silent night, then.', on ? 5200 : 2200, true) }
   addEventListener('pointermove', e => { if (Math.max(e.clientY, py) < 100 * view.k && e.pointerType === 'mouse') { const d = e.clientX - px; const P = hang(W, view.tall); B.forEach((b, i) => { const x = P(at(i))[0]; const f = 1 - Math.abs(x - e.clientX) / 46 / view.k; if (f > 0) b.v += clamp(d, -40, 40) * f * 0.16 }) } px = e.clientX; py = e.clientY }, { passive: true })
+  document.addEventListener('roll', e => { hint = false; hinted = true; e.detail ? say(touch ? 'Sit back. A touch takes over.' : 'Sit back. Scroll to take over.', 4200, true) : say('Your turn.', 1600, true) })
   const list = chapters(col, B, () => now); all.onclick = list.open; let ready = false
   const tick = (t, dt) => {
     if (W !== view.w || H !== deep()) fit(); if (!ready) { ready = true; show = t } void mouse
@@ -60,11 +61,11 @@ export function lights () {
 
 /* on a phone the string comes down like a curtain of lights */
 function chapters (col, B, where) {
-  const d = document.createElement('dialog'); d.id = 'chapters'; d.setAttribute('aria-label', 'Chapters'); d.innerHTML = '<canvas aria-hidden="true"></canvas><ol></ol><button class="shut btn">Back to the story</button>'
+  const d = document.createElement('dialog'); d.id = 'chapters'; d.setAttribute('aria-label', 'Chapters'); d.innerHTML = '<canvas aria-hidden="true"></canvas><ol></ol><div class="foot"><button class="btn roll"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 3.9v12.2a.9.9 0 0 0 1.4.75l9-6.1a.9.9 0 0 0 0-1.5l-9-6.1a.9.9 0 0 0-1.4.75z"/></svg>Let it play</button><button class="btn shut">Back to the story</button></div>'
   document.body.append(d); const c = $('canvas', d); const g = c.getContext('2d'); const ol = $('ol', d); let t0 = 0; let tick = null; let spots = []
   const half = Math.ceil(scenes.length / 2); ol.style.setProperty('--n', half); scenes.forEach(s => { const li = document.createElement('li'); const b = document.createElement('button'); b.textContent = s.name; b.onclick = () => { close(); goto(s.id) }; li.append(b); ol.append(li) })
   const stop = () => { if (tick) { state.ticks.splice(state.ticks.indexOf(tick), 1); tick = null } document.documentElement.classList.remove('held') }
-  const close = () => d.close(); d.addEventListener('close', stop); $('.shut', d).onclick = close; d.addEventListener('click', e => { if (e.target === d) close() })
+  const close = () => d.close(); d.addEventListener('close', stop); $('.shut', d).onclick = close; $('.roll', d).onclick = () => { close(); roll(true) }; d.addEventListener('click', e => { if (e.target === d) close() })
   const open = () => {
     d.showModal(); document.documentElement.classList.add('held'); const k = Math.min(2.5, devicePixelRatio || 1); const W = innerWidth; const H = innerHeight; c.width = W * k; c.height = H * k; t0 = state.t; const buttons = [...ol.querySelectorAll('button')]; buttons.forEach((b, i) => i === where() ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); spots = buttons.map(b => { const r = b.getBoundingClientRect(); return [r.left + 20, r.top + r.height / 2] }); (buttons[where()] || buttons[0]).focus({ preventScroll: true })
     const h = Math.min(46, (spots[1][1] - spots[0][1]) * 0.78)

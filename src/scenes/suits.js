@@ -27,4 +27,4 @@ function build (pin) {
   return { size, update }
 }
 const reveal = (s, r) => { const R = Math.hypot(view.w, view.h) * 0.52; s.pin.style.clipPath = r >= 0.72 ? 'none' : `circle(${(Math.pow(seg(r, 0.18, 0.7), 2.2) * R).toFixed(1)}px at 50% 50%)` }
-export default { id: 'suits', leaves: [1.3, 2.3], name: 'suits him', color: '#ff2d2d', bar: '#ed2b24', span: 2.35, stop: 1.3, reveal, build }
+export default { id: 'suits', hold: 2, leaves: [1.3, 2.3], name: 'suits him', color: '#ff2d2d', bar: '#ed2b24', span: 2.35, stop: 1.3, reveal, build }

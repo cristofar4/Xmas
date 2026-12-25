@@ -83,4 +83,4 @@ function build (pin, scene) {
   }
   return { size, update }
 }
-export default { id: 'wall', name: 'back to Norm', color: '#f4f1ea', bar: '#e2ded6', span: 2.5, stop: 1.75, build }
+export default { id: 'wall', hold: 4, name: 'back to Norm', color: '#f4f1ea', bar: '#e2ded6', span: 2.5, stop: 1.75, build }

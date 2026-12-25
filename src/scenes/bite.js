@@ -64,4 +64,4 @@ const reveal = (s, r) => {
   const k = seg(r, 0.42, 0.8); s.pin.style.opacity = r >= 0.86 ? '' : seg(r, 0.5, 0.78)
   s.pin.style.clipPath = r >= 0.86 ? 'none' : `circle(${(dive.r * lerp(0.6, 1, k)).toFixed(1)}px at ${(dive.x * 100).toFixed(2)}% ${(dive.y * 100).toFixed(2)}%)`
 }
-export default { id: 'bite', leaves: [1.15, 2.95, 3.6], name: 'the bite', color: '#ff4b3a', bar: '#951216', span: 3.7, stop: 1.1, reveal, build }
+export default { id: 'bite', hold: 2, leaves: [1.15, 2.95, 3.6], name: 'the bite', color: '#ff4b3a', bar: '#951216', span: 3.7, stop: 1.1, reveal, build }

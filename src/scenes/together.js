@@ -54,4 +54,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'together', name: 'together', color: '#ffffff', bar: '#ffffff', span: 2.7, stop: 1.95, build }
+export default { id: 'together', hold: 4.4, name: 'together', color: '#ffffff', bar: '#ffffff', span: 2.7, stop: 1.95, build }

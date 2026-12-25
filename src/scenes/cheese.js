@@ -68,4 +68,4 @@ function shutter (L, r, at) {
   for (let i = 0; i < n; i++) { const p = v[i]; const a = i / n * TAU + spin; const q = a + Math.PI / 2 + Math.PI / n + 0.32; const far = [p[0] + Math.cos(q) * max * 1.5, p[1] + Math.sin(q) * max * 1.5]; const o = [Math.cos(q - Math.PI / 2), Math.sin(q - Math.PI / 2)]; const s = g.createLinearGradient(p[0], p[1], p[0] + o[0] * 90, p[1] + o[1] * 90); s.addColorStop(0, 'rgba(120,130,150,.42)'); s.addColorStop(0.04, 'rgba(60,66,80,.32)'); s.addColorStop(1, 'rgba(10,11,14,0)'); g.fillStyle = s; g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(far[0], far[1]); g.lineTo(far[0] + o[0] * 90, far[1] + o[1] * 90); g.lineTo(p[0] + o[0] * 90, p[1] + o[1] * 90); g.fill() }
   g.restore()
 }
-export default { id: 'cheese', name: 'say freeze', color: '#7fc4ff', bar: '#06080b', span: 2.4, stop: 1.6, build }
+export default { id: 'cheese', hold: 3, name: 'say freeze', color: '#7fc4ff', bar: '#06080b', span: 2.4, stop: 1.6, build }

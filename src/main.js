@@ -4,7 +4,7 @@ import '@fontsource/amatic-sc/700.css'
 import '@fontsource/lilita-one/index.css'
 import '@fontsource/molle/400-italic.css'
 import './style.css'
-import { add, start, seek, state, scenes, prepareScene, goto, warm, quality } from './engine.js'
+import { add, start, seek, state, scenes, prepareScene, goto, warm, quality, visit, where, turn, roll } from './engine.js'
 import { lights, untangle, sheet } from './lights.js'
 import { playing } from './audio.js'
 import { $, img, fit } from './lib.js'
@@ -41,4 +41,4 @@ async function boot () {
 }
 boot()
 addEventListener('hashchange', () => { const sent = read(location.hash); if (sent) openGift(sent) })
-if (location.hash === '#test' || import.meta.env.DEV) window.bitten = { seek, state, scenes, goto, playing, quality }
+if (location.hash === '#test' || import.meta.env.DEV) window.bitten = { seek, state, scenes, goto, playing, quality, visit, where, turn, roll }

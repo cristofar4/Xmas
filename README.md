@@ -45,7 +45,7 @@ People who ask their device for less motion get a picture book instead: scrollin
 | File | What it is |
 | --- | --- |
 | `index.html` | All the words |
-| `src/engine.js` | The stage: pins every scene and turns scrolling into time |
+| `src/engine.js` | The stage. It turns scrolling into story: one swipe or one key goes to the next finished picture, a wheel can stop anywhere, and `Let it play` turns the pages by itself |
 | `src/norm.js` | Norm: joints, poses, the wobble, the suit |
 | `src/itsy.js` | Itsy: a glass bauble with gold wire legs and wings made of fir trees |
 | `src/lights.js` | The string of lights: loader, menu, curtain |

@@ -87,4 +87,4 @@ function build (pin, scene) {
 }
 /* a red moon rises in the fog, and the night opens out of it */
 const reveal = (s, r) => { const R = Math.hypot(Math.max(moon.x, 1 - moon.x) * view.w, Math.max(moon.y, 1 - moon.y) * view.h); const m = moon.r * view.h * 0.985; const k = r < 0.4 ? m * out(seg(r, 0.05, 0.36)) : lerp(m, R, Math.pow(seg(r, 0.4, 1), 2.4)); s.pin.style.clipPath = r >= 1 ? 'none' : `circle(${k.toFixed(1)}px at ${(moon.x * 100).toFixed(2)}% ${(moon.y * 100).toFixed(2)}%)` }
-export default { id: 'roof', name: 'the rooftops', color: '#ff9d2e', bar: '#3b102d', span: 2.9, stop: 1.6, reveal, build }
+export default { id: 'roof', hold: 3, name: 'the rooftops', color: '#ff9d2e', bar: '#3b102d', span: 2.9, stop: 1.6, reveal, build }

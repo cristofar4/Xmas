@@ -81,4 +81,4 @@ function build (pin, scene) {
   return { size, update }
 }
 const reveal = (s, r) => { s.pin.style.clipPath = r >= 1 ? 'none' : `circle(${eye.r.toFixed(1)}px at ${eye.x.toFixed(1)}px ${eye.y.toFixed(1)}px)` }
-export default { id: 'race', name: 'the race', color: '#38b6ff', bar: '#8ccaf3', span: 3, stop: 2.1, reveal, build }
+export default { id: 'race', hold: 5, name: 'the race', color: '#38b6ff', bar: '#8ccaf3', span: 3, stop: 2.1, reveal, build }
