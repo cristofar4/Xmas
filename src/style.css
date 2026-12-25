@@ -1,7 +1,7 @@
 :root{--ink:#17100e;--snow:#fcf9f4;--cream:#f4ebdc;--red:#d0121b;--deep:#6d0610;--green:#0c5c3f;--gold:#e6ae4a;--navy:#0b1130;--W:100vw;--H:100vh;--SH:100vh;--gut:clamp(1.25rem,4.4vw,4.5rem);
 --sans:"Parkinsans Variable",system-ui,sans-serif;--hand:"Gochi Hand",cursive;--tall:"Amatic SC",cursive;--fat:"Lilita One",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
-html{background:var(--ink);color:var(--snow);font-family:var(--sans);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{background:var(--ink);color:var(--snow);font-family:var(--sans);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-anchor:none;scrollbar-width:thin;scrollbar-color:var(--red) #1c100d}
 body{overflow-x:clip;overscroll-behavior-y:none}
 ::selection{background:var(--red);color:#fff}
 button,input,textarea{font:inherit;color:inherit}
@@ -12,7 +12,7 @@ a{color:inherit}
 
 /* the stage */
 .scene{position:relative;pointer-events:none}
-.pin{position:fixed;left:0;top:0;width:100%;height:var(--H);overflow:hidden;visibility:hidden;pointer-events:auto;contain:strict;background:var(--bg,transparent)}
+.pin{position:fixed;left:0;top:calc(var(--lift,0px)*-1);transition:top .22s ease-out;width:100%;height:var(--H);overflow:hidden;visibility:hidden;pointer-events:auto;contain:strict;background:var(--bg,transparent)}
 .pin.on{visibility:visible}
 .safe{position:absolute;left:0;top:0;width:100%;height:var(--SH);pointer-events:none}
 .safe button,.safe input,.safe textarea,.safe a{pointer-events:auto}
@@ -380,7 +380,7 @@ html.held{overflow:hidden}
 #fin .foot{position:absolute;left:calc(var(--gut)*1.25);right:var(--gut);bottom:clamp(1.5rem,6vh,3.625rem)}
 #fin .foot .go{display:flex;gap:.625rem;margin-bottom:1.375rem}
 #fin .foot p{font-size:1rem;letter-spacing:-.01em}
-#fin .foot p button,#fin .foot p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;padding:.7em 0}
+#fin .foot p button,#fin .foot p a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;padding:.9em .5em;margin:0 -.5em}
 #fin .one{background:var(--red)}
 #fin .alt{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .tall #fin .front{display:none}

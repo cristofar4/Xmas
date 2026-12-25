@@ -42,4 +42,4 @@ const reveal = (s, r) => {
   const far = Math.hypot(Math.max(dot.x, view.w - dot.x), Math.max(dot.y, view.h - dot.y)); const R = Math.min(dot.r * 0.93 * dot.k, far) * (r > 0.9 ? lerp(1, 4, seg(r, 0.9, 1)) : 1)
   s.pin.style.clipPath = `circle(${(R * seg(r, 0.04, 0.2)).toFixed(1)}px at ${dot.x.toFixed(1)}px ${dot.y.toFixed(1)}px)`
 }
-export default { id: 'drop', leaves: [1.25, 2.15, 2.95], name: 'the drop', color: '#1f8f5f', bar: '#f1f2f5', span: 3.0, stop: 1.2, reveal, build }
+export default { id: 'drop', leaves: [1.25, 2.0, 2.7], name: 'the drop', color: '#1f8f5f', bar: '#f1f2f5', span: 3.0, stop: 1.2, reveal, build }

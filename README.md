@@ -52,6 +52,8 @@ People who ask their device for less motion get a picture book instead: scrollin
 | `src/audio.js` | The music box and every small sound, made in the browser |
 | `src/scenes/` | One file per scene |
 | `src/papers.js` | The wallpapers |
+| `src/save.js` | Saving a picture on a phone, on a computer, and inside apps that block downloads |
+| `src/gift.js` | Turns a wrapped present into a link and back |
 | `src/credits.js` | The names in the credits window |
 
 No animation library, no 3D library. About 70 KB of code, 0.9 MB before the story starts.

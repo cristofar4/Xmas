@@ -17,10 +17,14 @@ export function add (def) {
 }
 /* how sharp the drawings are. It only ever goes down, and only on a device that cannot keep up */
 let sharp = 2; let load = 16; let tired = 0
+/* where the reader is. It survives a turned phone and a resized window */
+let aim = 0
+const place = () => { const y = aim / view.h; const s = [...scenes].reverse().find(s => s.top <= y + 1e-6) || scenes[0]; return [s, (y - s.top) / s.len] }
 export function measure () {
   const w = document.documentElement.clientWidth; const h = probe.offsetHeight || innerHeight; const sh = Math.min(h, probeS.offsetHeight || h)
   const dpr = Math.min(sharp, devicePixelRatio || 1); const same = w === view.w && h === view.h && sh === view.sh && dpr === view.dpr
   if (same && view.ready) return
+  const spot = view.ready && (w !== view.w || h !== view.h) ? place() : null
   fit(w, h, sh); view.dpr = dpr; view.ready = true
   let y = 0
   for (const s of scenes) {
@@ -31,6 +35,20 @@ export function measure () {
   const end = document.getElementById('end'); if (end) end.style.height = h + 'px'
   leaves = scenes.flatMap(s => (s.leaves || [s.stop ?? 1]).map(u => s.top + u)); leaf = null
   layers.forEach(l => l.fit()); scenes.forEach(s => s.api && s.api.size && s.api.size())
+  if (spot) { const to = (spot[0].top + spot[1] * spot[0].len) * h; if (forced !== null) forced = to; else { cancelAnimationFrame(gl); scrollTo(0, to); sy = aim = to } }
+}
+/* Some browsers shrink the page to make room for the keyboard. The scene keeps its size and slides up until the whole form shows */
+let calmAfter = 0; let later = 0
+const field = () => { const a = document.activeElement; return a && /^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== 'file' ? a : null }
+function lift () {
+  const root = document.documentElement; const room = root.clientHeight; const a = field(); const now = parseFloat(root.style.getPropertyValue('--lift')) || 0
+  const need = () => Math.min((a.form || a).getBoundingClientRect().bottom + now + 16 * view.k - room, a.getBoundingClientRect().top + now - 72 * view.k)
+  const up = a && room < view.sh - 90 ? Math.round(clamp(need(), 0, view.sh - room)) : 0; if (up !== now) root.style.setProperty('--lift', up + 'px')
+}
+function resized () {
+  clearTimeout(later)
+  if ((field() || performance.now() < calmAfter) && document.documentElement.clientWidth === view.w && matchMedia('(pointer: coarse)').matches) { lift(); if (!field()) later = setTimeout(resized, 500); return }
+  lift(); measure()
 }
 const prepare = s => {
   if (s.ready) return; s.ready = true
@@ -58,7 +76,7 @@ function frame (now) {
 }
 export function step (dt) {
   state.t += calm ? dt * 0.4 : dt
-  const target = forced ?? scrollY; const before = sy
+  const target = aim = forced ?? scrollY; const before = sy
   if (calm && forced === null) return book(target, dt)
   sy = forced !== null ? target : sy + (target - sy) * (1 - Math.exp(-dt * GRIP))
   if (Math.abs(target - sy) < 0.3) sy = target
@@ -112,7 +130,8 @@ async function cut (s, y) {
 ;['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => cancelAnimationFrame(gl), { passive: true }))
 export function start () {
   document.body.append(probe, probeS); measure()
-  addEventListener('resize', measure); addEventListener('orientationchange', () => setTimeout(measure, 200))
+  addEventListener('resize', resized); addEventListener('orientationchange', () => setTimeout(resized, 200))
+  addEventListener('focusin', () => setTimeout(lift, 60)); addEventListener('focusout', () => { calmAfter = performance.now() + 700; setTimeout(lift, 60) })
   addEventListener('pointermove', e => { mouse.x = e.clientX / view.w; mouse.y = e.clientY / view.h; mouse.seen = e.pointerType === 'mouse' }, { passive: true })
   sy = scrollY; raf = requestAnimationFrame(frame)
   document.addEventListener('visibilitychange', () => { if (document.hidden) { cancelAnimationFrame(raf); raf = 0 } else if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame) } })
