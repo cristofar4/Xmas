@@ -7,6 +7,8 @@ import './style.css'
 import { add, start, seek, state, scenes, prepareScene, engine, goto } from './engine.js'
 import { $, img } from './lib.js'
 import * as Itsy from './itsy.js'
+import { read } from './gift.js'
+import { openGift } from './open.js'
 import hero from './scenes/hero.js'
 import drop from './scenes/drop.js'
 import bite from './scenes/bite.js'
@@ -14,13 +16,16 @@ import suits from './scenes/suits.js'
 import fog from './scenes/fog.js'
 import roof from './scenes/roof.js'
 import pull from './scenes/pull.js'
+import wrap from './scenes/wrap.js'
 
-;[hero, drop, bite, suits, fog, roof, pull].forEach(add)
+;[hero, drop, bite, suits, fog, roof, pull, wrap].forEach(add)
 
 async function boot () {
   const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
   await Promise.all([...fonts.map(f => document.fonts.load(f).catch(() => 0)), Itsy.load(), ...[...document.querySelectorAll('#hero img')].map(i => i.decode().catch(() => 0))])
-  start(); prepareScene('hero'); $('#loader').classList.add('gone'); document.documentElement.classList.add('ready')
+  start(); prepareScene('hero'); const sent = read(location.hash); if (sent) openGift(sent)
+  $('#loader').classList.add('gone'); document.documentElement.classList.add('ready')
 }
 boot()
+addEventListener('hashchange', () => { const sent = read(location.hash); if (sent) openGift(sent) })
 if (location.hash === '#test' || import.meta.env.DEV) window.bitten = { seek, state, scenes, goto, engine }
