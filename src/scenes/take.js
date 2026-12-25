@@ -2,7 +2,7 @@
 import { $, view, layer, seg, io, out, back, lerp, clamp, words, rise, mouse } from '../lib.js'
 import { state } from '../engine.js'
 import { PAPERS, load, paint } from '../papers.js'
-import { save } from '../shots.js'
+import { save } from '../save.js'
 import { sfx } from '../audio.js'
 
 /* the phone and the tablet on the page */

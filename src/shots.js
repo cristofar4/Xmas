@@ -34,10 +34,3 @@ export async function develop (c, shot, t, photo) {
   const v = g.createRadialGradient(S / 2, S / 2, S * 0.42, S / 2, S / 2, S * 0.78); v.addColorStop(0, 'rgba(30,10,0,0)'); v.addColorStop(1, 'rgba(30,10,0,.32)'); g.fillStyle = v; g.fillRect(0, 0, S, S); g.restore()
   g.fillStyle = '#2f1b16'; g.font = '64px "Gochi Hand"'; g.textBaseline = 'middle'; g.fillText(shot.cap, 54, 1050); g.font = '40px "Gochi Hand"'; g.globalAlpha = 0.6; g.fillText(new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }), 56, 1122); g.textAlign = 'right'; g.fillText('bitten', 946, 1122); g.globalAlpha = 1; g.textAlign = 'left'
 }
-export function save (c, name) {
-  c.toBlob(async blob => {
-    const file = new File([blob], name, { type: 'image/jpeg' }); const touch = matchMedia('(pointer:coarse)').matches
-    if (touch && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return } catch (e) { if (e.name === 'AbortError') return } }
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 9000)
-  }, 'image/jpeg', 0.92)
-}

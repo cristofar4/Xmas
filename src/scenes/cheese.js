@@ -2,7 +2,8 @@ import { $, view, layer, seg, io, out, back, lerp, clamp, mouse, words, rise, im
 import { state } from '../engine.js'
 import * as Norm from '../norm.js'
 import * as Itsy from '../itsy.js'
-import { SHOTS, you, develop, save, preload } from '../shots.js'
+import { SHOTS, you, develop, preload } from '../shots.js'
+import { save } from '../save.js'
 import { sfx } from '../audio.js'
 
 const P = Norm.POSES

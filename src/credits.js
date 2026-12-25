@@ -10,4 +10,4 @@ export const UNSPLASH = [
   ['The star biscuits', 'Anna Tukhfatullina', U + 'P559qKtbcno'], ['The mug and the red jumper', 'Sincerely Media', U + 'N4_O3dYOP-8'], ['The cat under the blanket', 'Mikhail Vasilyev', U + 'NodtnCsLdTE'], ['The fir wrapping paper', 'Nikola Markelov', U + 'tGxUd0kVbRk'], ['The red mug at the table', 'Nathan Dumlao', U + 'ozVQrfENFOs'], ['The red sleeve', 'Morgan Rovang', U + 'SO4ZKEdRstw'],
   ['The sunrise', 'John Adams', U + 'n3VWZXx5n9I'], ['A lit window', 'Element5 Digital', U + 'hS6hv49wyqM'], ['The fairy lights', 'Viktor Bystrov', U + 'Uk1SbrLWe7M']
 ]
-export const REST = 'The living room, the skyline, the snowy avenue, the trees that became wings, the teddy, the dog in the red coat, the round table, the white mug, the wall, the candy canes and the park are photographs from Unsplash too.'
+export const REST = 'The living room, the skyline, the snowy avenue, the trees that became wings, the teddy, the dog in the red coat, the round table, the white mug, the wall, the candy canes, the park, the fireplaces, the cream knit, the night sky and the lights behind your present are photographs from Unsplash too.'

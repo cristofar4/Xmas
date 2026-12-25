@@ -274,7 +274,7 @@ html.held{overflow:hidden}
 #race .live b{font-size:2.5em;letter-spacing:-.05em;line-height:1;white-space:nowrap}
 #race .again{position:absolute;right:var(--gut);bottom:clamp(1.5rem,6vh,3.75rem);background:#fff;color:#0d1b3d}
 .tall #race .big{top:8.5%;font-size:clamp(2.125rem,10.4vw,3.875rem);max-width:9em}
-.tall #race .body{top:calc(8.5% + 4.15*clamp(2.125rem,10.4vw,3.875rem));font-size:.9688rem;max-width:14em}
+.tall #race .body{top:calc(8.5% + 4.15*clamp(2.125rem,10.4vw,3.875rem));font-size:.9688rem;max-width:12.6em}
 .tall #race .live{left:1.25rem;bottom:auto;top:46%;font-size:.9375rem;max-width:10.5em;display:block;line-height:1.35}
 .tall #race .live b{display:block;font-size:2.875rem;margin-bottom:6px}
 .tall #race .again{right:1rem;bottom:1.25rem}
@@ -388,6 +388,11 @@ html.held{overflow:hidden}
 .tall #fin .foot{left:var(--gut);bottom:3.6%}
 .credits{margin:auto;width:min(53.75rem,calc(100vw - 2rem));max-height:min(86vh,51.25rem);padding:clamp(1.375rem,4vw,3rem);border:0;border-radius:1.375rem;background:var(--snow);color:var(--ink);overflow:auto;overscroll-behavior:contain;pointer-events:auto}
 .credits::backdrop{background:rgba(20,8,6,.62)}
+#hold{margin:auto;padding:1rem;border:0;background:none;color:#fff;text-align:center;overflow:visible;pointer-events:auto}
+#hold::backdrop{background:rgba(20,8,6,.92)}
+#hold .btn{background:#fff;color:var(--ink)}
+#hold img{display:block;margin:0 auto;max-width:min(86vw,40rem);max-height:min(66vh,66svh);border-radius:.875rem;box-shadow:0 1.5rem 3.5rem rgba(0,0,0,.5);-webkit-touch-callout:default}
+#hold p{margin:1.1rem auto 1rem;max-width:19em;font-size:1.5rem;line-height:1.15;text-wrap:balance}
 .credits h2{font-weight:700;font-size:clamp(1.5rem,3vw,2.375rem);line-height:1.08;letter-spacing:-.04em;max-width:15em;text-wrap:balance;padding-right:4.75rem}
 .credits h3{margin:1.7em 0 .5em;font-size:1.125rem;letter-spacing:-.02em}
 .credits p{margin-top:.8em;line-height:1.5;max-width:40em}
@@ -420,6 +425,8 @@ html.held{overflow:hidden}
 .tall #lights .bell{right:8px;top:calc(env(safe-area-inset-top,0px) + 5px);width:2.75rem;height:2.75rem}
 .tall #lights svg{width:1.625rem;height:1.625rem}
 .tall #lights .tip{right:.625rem;top:calc(env(safe-area-inset-top,0px) + 3.5rem)}
+#lights .tip.by{right:4.75rem;top:calc(env(safe-area-inset-top,0px) + .625rem);white-space:nowrap}
+.tall #lights .tip.by{right:3.75rem;top:calc(env(safe-area-inset-top,0px) + .45rem);font-size:1.1875rem}
 @media (hover:none){#lights .hooks button:hover:not(:focus-visible) span{opacity:0}}
 
 #chapters{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;padding:0;border:0;background:rgba(18,7,6,.9);color:#fff;overflow:hidden}
@@ -445,12 +452,13 @@ html.held{overflow:hidden}
 .short #wrap .big{font-size:1.4rem}
 .short #wrap form{gap:.55rem 1rem;bottom:1.4rem}
 .short #race .big{font-size:9.6vw}
-.short #race .body{top:calc(8.5% + 3.3*9.6vw);font-size:.94rem;line-height:1.35;max-width:15em}
+.short #race .body{top:calc(8.5% + 3.3*9.6vw);font-size:.94rem;line-height:1.35;max-width:13.6em}
 .short #race .live{top:47.5%}
 .short #drop .big{top:55.5%}
 .short #wrap .note{bottom:-1.22rem;font-size:1.12rem;line-height:1.05}
 /* a tablet held upright */
 .pad #wrap .boxat{--s:min(40vw,22vh);top:22.5%}
+.pad #roof .big{bottom:calc(5% + 2.75rem)}
 .pad #race .big{font-size:min(9.4vw,6.4vh)}
 .pad #race .body{top:calc(8.5% + 3.4*min(9.4vw,6.4vh));max-width:19em}
 /* a phone on its side */
