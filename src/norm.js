@@ -344,7 +344,7 @@ function drawHat (c, v, sway, id) {
 
 function drawHead (N, P, face, suit, id) {
   const c = K.c; const v = P.view; c.save(); c.translate(N[0], N[1]); c.rotate(P.headA * RAD * face); c.scale(face, 1)
-  const lx = P.lookX * 0.9; const ly = P.lookY * 0.8; const E = P.eyes; const M = P.mouth; const ink = K.line; const br = P.brow; const hat = suit && P.hat !== 0
+  const lx = P.lookX * 0.9; const ly = P.lookY * 0.8; const E = P.eyes; const M = P.mouth; const ink = K.line; const br = P.brow; const hat = P.hat === 1 || (suit && P.hat !== 0) // 1 = he kept it, 0 = he lost it
   const eye = (x, y) => {
     if (E === 'shut') return K.stroke([[x - 1.3, y - 0.2], [x, y + 0.6], [x + 1.3, y - 0.2]], id + 61 + x, 0.85)
     if (E === 'down') { K.stroke([[x - 1.2, y + 0.1], [x, y + 0.5], [x + 1.2, y + 0.2]], id + 61 + x, 0.85); return K.stroke([[x, y + 0.6], [x + 0.1, y + 1.3]], id + 63 + x, 0.7) }

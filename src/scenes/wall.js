@@ -5,6 +5,7 @@ import * as Norm from '../norm.js'
 import { scatter, wall, doodle, LINK } from '../doodles.js'
 import { makeMug } from '../mug.js'
 import { sfx } from '../audio.js'
+import { hole } from './take.js'
 
 const P = Norm.POSES; const INK = '#17110e'
 /* flat on his back, hands behind his head, thinking about it */
@@ -37,7 +38,7 @@ function print () {
   return c
 }
 
-function build (pin) {
+function build (pin, scene) {
   const photo = $('.photo', pin); const safe = $('.safe', pin); const h2 = $('.big', pin); const w = words(h2); const line = $('.line', pin); const S = layer(pin, 'scrub', 1.5, safe); const L = layer(pin, 'cast', 2, safe); const mugEl = $('.mug', pin); const cv = $('canvas', mugEl); const tip = $('.tip', pin); const hits = $('.hits', pin); const pic = $('img', photo); const stone = img('wall.webp'); stone.load()
   let mug = null; let box; let P0; let pat = null; let turn = 0; let v = 0; let held = null; let touched = -9
   const size = () => {
@@ -56,6 +57,7 @@ function build (pin) {
   mugEl.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); v += d * 3; touched = performance.now() / 1000 } })
   function update (u, t, dt, r) {
     const W = view.w; const H = view.h; const tall = view.tall; const mx = mouse.sx - 0.5
+    const x = seg(u, scene.len, scene.len + 1); if (x > 0) { const q = hole(seg(x, 0.04, 0.9)); const s = Math.max(q.w / W, q.h / H) * 1.004; const rim = q.w / 2 / W / s; const fx = Math.min(1 - rim, Math.max(rim, lerp(0.5, tall ? 0.45 : 0.495, x))); pin.style.transform = `translate3d(${(q.x + q.w / 2 - W * fx * s).toFixed(1)}px,${(q.y + q.h / 2 - H * 0.5 * s).toFixed(1)}px,0) scale(${s.toFixed(4)})` } else pin.style.transform = ''
     // he scribbles the wall over the sky
     photo.style.visibility = r >= 1 ? '' : 'hidden'
     if (r < 1) {

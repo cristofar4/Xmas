@@ -23,8 +23,10 @@ import race from './scenes/race.js'
 import together from './scenes/together.js'
 import dawn from './scenes/dawn.js'
 import wall from './scenes/wall.js'
+import take from './scenes/take.js'
+import end from './scenes/end.js'
 
-;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together, dawn, wall].forEach(add)
+;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together, dawn, wall, take, end].forEach(add)
 
 async function boot () {
   const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
