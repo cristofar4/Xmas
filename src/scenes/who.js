@@ -118,4 +118,4 @@ function build (pin, scene) {
   }
   return { size, update }
 }
-export default { id: 'who', name: 'who are you', color: '#ff5d8f', span: 2.4, stop: 1.6, build }
+export default { id: 'who', name: 'who are you', color: '#ff5d8f', bar: '#17100e', span: 2.4, stop: 1.6, build }

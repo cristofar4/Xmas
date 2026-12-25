@@ -42,7 +42,7 @@ function build (pin) {
     // Norm brought his own mug
     const sit = seg(u, 1.02, 1.3); const nh = tall ? Math.min(H * 0.225, W * 0.5) : H * 0.37; const nx = G.offsetLeft + G.offsetWidth * (tall ? 0.7 : 0.76); const cheer = clamp(hop * 2.4); const kick = Math.sin(t * 1.9)
     if (sit > 0) {
-      const p = { ...P.sit, headA: lerp(4, -12, cheer), aF: [lerp(38, 118, cheer), lerp(92, 150, cheer)], hF: 'fist', aN: [-26, -8], mouth: cheer > 0.3 ? 'grin' : 'smile', brow: 0.5, lF: [82, 8 + kick * 9, 4], lN: [78, -2 - kick * 9, 0] }; const o = { x: nx, y: bt + nh * 0.036, h: nh, face: -1, stand: false, time: t, suit: 1, line: '#2c0d10', furLine: '#b9a58d', red: '#d3141f', skin: '#fff' }; const pop = clamp(back(sit, 1.5), 0, 1.15)
+      const p = { ...P.sit, headA: lerp(4, -12, cheer), aF: [lerp(38, 118, cheer), lerp(92, 150, cheer)], hF: 'fist', aN: [-26, -8], mouth: cheer > 0.3 ? 'grin' : 'smile', brow: 0.5, lF: [128, 24 + kick * 3, 0], lN: [92, 86, 78 + kick * 12] }; const o = { x: nx, y: bt - nh * 0.04, h: nh, face: -1, stand: false, time: t, suit: 1, line: '#2c0d10', furLine: '#b9a58d', red: '#d3141f', skin: '#fff' }; const pop = clamp(back(sit, 1.5), 0, 1.15)
       g.save(); g.translate(nx, bt); g.scale(1, pop); g.translate(-nx, -bt); const h = Norm.at(p, 'hF', o); const mw = nh * 0.2; const mh = mw * 452 / 637; if (mug.ok) { g.save(); g.translate(h[0] - mw * 0.3, h[1] + mh * 0.05); g.rotate(-cheer * 0.35); g.scale(1, 1); g.shadowColor = 'rgba(30,14,8,.4)'; g.shadowBlur = 7; g.shadowOffsetY = 3; g.drawImage(mug, -mw / 2, -mh / 2, mw, mh); g.restore() } Norm.draw(g, p, o); g.restore()
       const hs = [h[0] - mw * 0.36, h[1] - mh * 0.6]; g.strokeStyle = 'rgba(40,20,14,.3)'; g.lineCap = 'round'; g.lineWidth = 2; for (let i = 0; i < 2; i++) { g.beginPath(); for (let j = 0; j <= 10; j++) { const b = j / 10; g.lineTo(hs[0] + (i - 0.5) * mw * 0.3 + Math.sin(b * 5 - t * 2.4 + i) * mw * 0.07 * (0.4 + b), hs[1] - b * mh * 0.8) } g.globalAlpha = sit; g.stroke() } g.globalAlpha = 1
     }
@@ -54,4 +54,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'together', name: 'together', color: '#ffffff', span: 2.7, stop: 1.95, build }
+export default { id: 'together', name: 'together', color: '#ffffff', bar: '#ffffff', span: 2.7, stop: 1.95, build }

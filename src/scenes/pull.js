@@ -71,4 +71,4 @@ function build (pin) {
 }
 /* he drags the green page in by its rope */
 const reveal = (s, r) => { s.pin.style.transform = r >= 1 ? '' : `translate3d(${((1 - io(r)) * 100).toFixed(3)}%,0,0)` }
-export default { id: 'pull', name: 'pull', color: '#2fbf83', span: 4.75, stop: 1.2, reveal, build }
+export default { id: 'pull', leaves: [1.3, 2.7, 3.6, 4.65], name: 'pull', color: '#2fbf83', bar: '#0e6446', span: 4.75, stop: 1.2, reveal, build }

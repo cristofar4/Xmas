@@ -43,4 +43,4 @@ function build (pin) {
 const reveal = (s, r) => {
   const m = r >= 1 ? 'none' : `linear-gradient(to top,#000 ${(r * 150 - 50).toFixed(1)}%,transparent ${(r * 150).toFixed(1)}%)`; s.pin.style.webkitMaskImage = m; s.pin.style.maskImage = m
 }
-export default { id: 'fog', name: 'the fog', color: '#dfeaf2', span: 3.1, stop: 2.4, reveal, build }
+export default { id: 'fog', leaves: [1.25, 2.5], name: 'the fog', color: '#dfeaf2', bar: '#cbd4da', span: 3.1, stop: 2.4, reveal, build }

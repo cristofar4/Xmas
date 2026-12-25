@@ -1,6 +1,6 @@
 /* The living room again. Everything is as it was. Nearly. */
 import { $, view, layer, cover, place, seg, io, out, back, lerp, clamp, mouse, words, rise } from '../lib.js'
-import { goto, engine } from '../engine.js'
+import { goto } from '../engine.js'
 import * as Norm from '../norm.js'
 import * as Itsy from '../itsy.js'
 import { phone } from './take.js'
@@ -21,7 +21,7 @@ function build (pin) {
   }
   const ul = (rows, note) => `<ul>${rows.map(([what, who, url]) => `<li><span>${what}</span><a href="${url}" target="_blank" rel="noopener">${who}</a></li>`).join('')}</ul>${note ? `<p>${note}</p>` : ''}`
   $('.list', list).innerHTML = `<h3>From Flickr, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></h3>${ul(FLICKR, 'All of these were cut out of their backgrounds and some were recoloured.')}<h3>From Unsplash</h3>${ul(UNSPLASH, REST)}<h3>The tune</h3><p>Shchedryk by Mykola Leontovych, 1916. You know it as Carol of the Bells.</p>`
-  const open = on => { on ? list.showModal() : list.close() }; $('.who', pin).addEventListener('click', () => open(true)); $('.shut', list).addEventListener('click', () => open(false)); list.addEventListener('click', e => { if (e.target === list) open(false) }); list.addEventListener('close', () => { engine.lenis && engine.lenis.start() })
+  const open = on => { on ? list.showModal() : list.close(); document.documentElement.classList.toggle('held', on) }; list.addEventListener('close', () => document.documentElement.classList.remove('held')); $('.who', pin).addEventListener('click', () => open(true)); $('.shut', list).addEventListener('click', () => open(false)); list.addEventListener('click', e => { if (e.target === list) open(false) })
   $('.again', pin).addEventListener('click', () => goto('hero', false)); $('.one', pin).addEventListener('click', () => goto('wrap'))
   function update (u, t, dt, r) {
     const W = view.w; const H = view.h; const tall = view.tall; const g = L.clear(); const dx = (mouse.sx - 0.5) * 14; const dy = (mouse.sy - 0.5) * 9
@@ -38,4 +38,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'fin', name: 'the end', color: '#ffd88a', span: 1.15, stop: 1.1, build }
+export default { id: 'fin', name: 'the end', color: '#ffd88a', bar: '#231711', span: 1.15, stop: 1.1, build }

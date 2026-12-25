@@ -51,4 +51,4 @@ function build (pin) {
   }
   return { size, update }
 }
-export default { id: 'hero', name: 'bitten', color: '#e0202a', span: 2.5, stop: 0, build }
+export default { id: 'hero', leaves: [0, 0.95, 2.3], name: 'bitten', color: '#e0202a', bar: '#231711', span: 2.5, stop: 0, build }

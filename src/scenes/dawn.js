@@ -64,4 +64,4 @@ const reveal = (s, r) => {
   const W = view.w; const H = view.h; const e = r * r * (1.6 - 0.6 * r); const x = mid[0] * W; const y = lerp(H * 1.16, mid[1] * H, io(seg(r, 0, 0.9))); const R = lerp(H * 0.13, Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 90, e)
   s.pin.style.clipPath = `circle(${R.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`; sun.style.display = 'block'; sun.style.opacity = 1 - seg(r, 0.86, 1); sun.style.background = `radial-gradient(circle at ${x.toFixed(1)}px ${y.toFixed(1)}px,rgba(255,170,90,0) ${(R * 0.42).toFixed(1)}px,rgba(255,176,96,.55) ${(R * 0.8).toFixed(1)}px,#ffe9b8 ${(R - 14).toFixed(1)}px,#fffaf0 ${R.toFixed(1)}px)`
 }
-export default { id: 'dawn', name: 'morning', color: '#ff6a5e', span: 2.25, stop: 1.4, reveal, build }
+export default { id: 'dawn', name: 'morning', color: '#ff6a5e', bar: '#1d49c9', span: 2.25, stop: 1.4, reveal, build }

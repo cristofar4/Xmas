@@ -1,10 +1,14 @@
 /* The stage. Every scene is pinned; scrolling moves the story, not the page. */
-import { clamp, view, mouse, layers, calm, out } from './lib.js'
+import { clamp, view, mouse, layers, calm, io, lerp } from './lib.js'
 
 export const scenes = []
+/* pages for people who asked their device for less motion */
+let leaves = []; let leaf = null; let turning = false
 let sy = 0; let last = 0; let vel = 0; let raf = 0; let forced = null
 const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none'
 const probeS = probe.cloneNode(); probeS.style.height = '100vh'; probeS.style.height = '100svh'
+/* fingers already glide, a mouse wheel does not */
+const GRIP = matchMedia('(pointer: coarse)').matches ? 17 : 7.5
 export const state = { t: 0, vel: 0, now: null, ticks: [], paused: false }
 
 export function add (def) {
@@ -24,6 +28,7 @@ export function measure () {
   }
   document.documentElement.style.setProperty('--W', w + 'px'); document.documentElement.style.setProperty('--H', h + 'px'); document.documentElement.style.setProperty('--SH', sh + 'px')
   const end = document.getElementById('end'); if (end) end.style.height = h + 'px'
+  leaves = scenes.flatMap(s => (s.leaves || [s.stop ?? 1]).map(u => s.top + u)); leaf = null
   layers.forEach(l => l.fit()); scenes.forEach(s => s.api && s.api.size && s.api.size())
 }
 const prepare = s => {
@@ -39,12 +44,16 @@ function frame (now) {
   step(Math.min(0.05, (now - last) / 1000 || 0.016)); last = now
 }
 export function step (dt) {
-  state.t += dt
+  state.t += calm ? dt * 0.4 : dt
   const target = forced ?? scrollY; const before = sy
-  sy = calm || forced !== null ? target : sy + (target - sy) * (1 - Math.exp(-dt * 11))
+  if (calm && forced === null) return book(target, dt)
+  sy = forced !== null ? target : sy + (target - sy) * (1 - Math.exp(-dt * GRIP))
   if (Math.abs(target - sy) < 0.3) sy = target
   vel += ((sy - before) / view.h / Math.max(dt, 0.001) - vel) * 0.2; state.vel = vel
   mouse.sx += (mouse.x - mouse.sx) * 0.08; mouse.sy += (mouse.y - mouse.sy) * 0.08
+  play(dt)
+}
+function play (dt) {
   const y = sy / view.h; let now = null
   for (let i = 0; i < scenes.length; i++) {
     const s = scenes[i]; const n = scenes[i + 1]; const u = y - s.top; const end = n ? s.len + n.over : 1e9
@@ -60,17 +69,34 @@ export function step (dt) {
     s.api.update(u, state.t, dt, r)
     if (u >= s.over * 0.55 || i === 0) now = s
   }
-  if (now !== state.now) { state.now = now; document.dispatchEvent(new CustomEvent('scene', { detail: now })) }
+  if (now && now !== state.now) { state.now = now; const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = now.bar || '#17100e'; document.dispatchEvent(new CustomEvent('scene', { detail: now })) }
   for (const f of state.ticks) f(state.t, dt)
 }
-/* jump: glide when near, cut when far */
+/* less motion: the story becomes a picture book. Scrolling turns the page, and a page never moves */
+let raw = 0
+function book (target, dt) {
+  state.vel += ((target - raw) / view.h / Math.max(dt, 0.001) - state.vel) * 0.2; raw = target
+  const y = target / view.h; const near = leaves.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a, leaves[0])
+  if (leaf === null) leaf = near; else if (near !== leaf && !turning) { turning = true; dark().classList.add('on'); setTimeout(() => { const q = scrollY / view.h; leaf = leaves.reduce((a, b) => Math.abs(b - q) < Math.abs(a - q) ? b : a, leaves[0]); setTimeout(() => { dark().classList.remove('on'); turning = false }, 90) }, 210) }
+  sy = leaf * view.h; play(dt)
+}
+/* jump: glide when it is near. When it is far, the lights go out and come back on somewhere else */
 export function goto (id, smooth = true) {
   const s = scenes.find(x => x.id === id); if (!s) return
-  const y = (s.top + (s.stop ?? s.over)) * view.h
-  if (engine.lenis) engine.lenis.scrollTo(y, { duration: smooth ? clamp(Math.abs(y - scrollY) / view.h * 0.35, 0.8, 3.2) : 0, immediate: !smooth, easing: out, force: true })
-  else scrollTo({ top: y, behavior: smooth && !calm && Math.abs(y - scrollY) < view.h * 6 ? 'smooth' : 'auto' })
+  const y = Math.round((s.top + (s.stop ?? s.over)) * view.h)
+  if (smooth && !calm && Math.abs(y - scrollY) < view.h * 4.2) glide(y); else cut(s, y)
 }
-export const engine = { lenis: null }
+let gl = 0; let veil = null
+function dark () { if (!veil) { veil = document.createElement('div'); veil.id = 'dark'; document.body.append(veil); void veil.offsetWidth } return veil }
+function glide (y) {
+  cancelAnimationFrame(gl); const a = scrollY; const d = clamp(Math.abs(y - a) / view.h * 0.62, 0.7, 2.4) * 1000; const t0 = performance.now()
+  const go = now => { const k = clamp((now - t0) / d); scrollTo(0, lerp(a, y, io(k))); if (k < 1) gl = requestAnimationFrame(go) }; gl = requestAnimationFrame(go)
+}
+async function cut (s, y) {
+  cancelAnimationFrame(gl); dark().classList.add('on'); prepare(s); const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
+  await wait(240); scrollTo(0, y); sy = y; await Promise.race([Promise.all([...s.pin.querySelectorAll('img')].map(i => i.decode().catch(() => 0))), wait(1400)]); await wait(80); if (!turning) veil.classList.remove('on')
+}
+;['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => cancelAnimationFrame(gl), { passive: true }))
 export function start () {
   document.body.append(probe, probeS); measure()
   addEventListener('resize', measure); addEventListener('orientationchange', () => setTimeout(measure, 200))

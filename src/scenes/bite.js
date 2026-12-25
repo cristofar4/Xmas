@@ -1,5 +1,6 @@
 import { $, view, layer, seg, hump, io, out, into, back, lerp, clamp, track, words, rise, rand, TAU } from '../lib.js'
 import * as Norm from '../norm.js'
+import { sfx } from '../audio.js'
 import * as Itsy from '../itsy.js'
 import { strip, thread } from '../rope.js'
 import { tunnel } from '../tunnel.js'
@@ -13,7 +14,9 @@ function build (pin) {
   const safe = $('.safe', pin); const T = tunnel(pin, safe); const L = layer(pin, 'cast', 2, safe); const ow = $('.ow', pin); const lines = [$('.big.a', pin), $('.big.b', pin)]; const ws = lines.map(words); thread.load()
   const flakes = Array.from({ length: 70 }, (_, i) => ({ a: rand(i) * TAU, s: 0.4 + rand(i + 90) * 0.9, o: rand(i + 40), z: 0.5 + rand(i + 7) }))
   const size = () => T.size && T.size()
+  let was = 0
   function update (u, t) {
+    if (was < 0.9 && u >= 0.9 && u < 1.4) sfx('bite'); was = u
     const W = view.w; const H = view.h; const tall = view.tall; const g = L.clear(); const open = seg(u, 1.32, 1.95)
     if (open > 0) T.draw({ x: 0.5, y: lerp(0.42, 0.5, open), t: t * 0.12 + u * 0.55, swirl: io(seg(u, 1.4, 3.3)) * 1.25, red: into(seg(u, 3.35, 3.95)) }); else T.hide && T.hide()
     // Norm: huge when it hurts, then falling away down the tunnel
@@ -61,4 +64,4 @@ const reveal = (s, r) => {
   const k = seg(r, 0.42, 0.8); s.pin.style.opacity = r >= 0.86 ? '' : seg(r, 0.5, 0.78)
   s.pin.style.clipPath = r >= 0.86 ? 'none' : `circle(${(dive.r * lerp(0.6, 1, k)).toFixed(1)}px at ${(dive.x * 100).toFixed(2)}% ${(dive.y * 100).toFixed(2)}%)`
 }
-export default { id: 'bite', name: 'the bite', color: '#ff4b3a', span: 3.7, stop: 1.1, reveal, build }
+export default { id: 'bite', leaves: [1.15, 2.95, 3.6], name: 'the bite', color: '#ff4b3a', bar: '#8e0a14', span: 3.7, stop: 1.1, reveal, build }

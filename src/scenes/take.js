@@ -46,4 +46,4 @@ function build (pin) {
   }
   clock(); return { size, update }
 }
-export default { id: 'take', name: 'take him home', color: '#cfc2b0', span: 2.2, stop: 1.6, build }
+export default { id: 'take', name: 'take him home', color: '#cfc2b0', bar: '#e6ddd0', span: 2.2, stop: 1.6, build }

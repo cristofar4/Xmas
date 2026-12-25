@@ -64,4 +64,4 @@ function reveal (s, r) {
   const f = p => p.map(q => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(','); s.pin.style.clipPath = `polygon(${f(a)},${f(b.slice().reverse())})`
   const l = p => p.map((q, i) => `${i ? 'L' : 'M'}${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(''); rip.style.display = ''; rip.firstElementChild.setAttribute('d', l(a.concat(c.slice().reverse())) + 'Z' + l(b.concat(d.slice().reverse())) + 'Z')
 }
-export default { id: 'wrap', name: 'wrap one', color: '#ffd24a', span: 2.7, stop: 1.75, reveal, build }
+export default { id: 'wrap', name: 'wrap one', color: '#ffd24a', bar: '#7a0c13', span: 2.7, stop: 1.75, reveal, build }
