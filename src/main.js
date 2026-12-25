@@ -21,8 +21,10 @@ import cheese from './scenes/cheese.js'
 import who from './scenes/who.js'
 import race from './scenes/race.js'
 import together from './scenes/together.js'
+import dawn from './scenes/dawn.js'
+import wall from './scenes/wall.js'
 
-;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together].forEach(add)
+;[hero, drop, bite, suits, fog, roof, pull, wrap, cheese, who, race, together, dawn, wall].forEach(add)
 
 async function boot () {
   const fonts = ['800 40px "Parkinsans Variable"', '500 40px "Parkinsans Variable"', '400 40px "Gochi Hand"', '700 40px "Amatic SC"', '400 40px "Lilita One"', 'italic 400 40px "Molle"']
